@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header><body>
+      <div class="topo">
+        <a href="#"></a>
+        <div class="topoPromo">
+          <p><</p>
+          <p>70% de desconto em toda a loja e frete gratis - tempo limitado</p>
+          <p>></p>
+        </div>
+        <p> sobre nos | Ajuda</p>
+      </div>
+      <div class="nav__logo">
+        <img src="LOGO.png" alt="" />
+      </div>
+      <div class="nav_icon">
+        <img src="./img/LOGO.png" alt="" />
+        <p>Categorias</p>
+      </div>
+      <div class="allinputimg">
+        <input
+          id="imgInput"
+          type="text"
+          placeholder="Pesquisa por titulo qui"
+        />
+        <img class="pictureinput" src="search.png" alt="" />
+      </div>
+
+      <div class="text_login">
+        <img src="./img/search.png" alt="" />
+        <a href=""><p>Login/register</p></a>
+      </div>
+      <div class="logocarrinho">
+        <img src="./img/carrinho.png" alt="" />
+        <p>Carrinho</p>
+      </div>
+    </nav>
+        
+</div><!-- fim do menu-->
+
+<!--TODOS OS LIVROS ESTAO NA MODA-->
+
+<header>
+<div class="header__text">
+        <i>  </i>
+          <h1>Plano de 2 <br>semanas para
+             <br> saltar <br>Sua cura </h1>
+
+            <P>Confira o novo livro do Dr.Martin para descobrir como <br>se manter saudavel e apoiar seu corpo
+           </P>
+            <button type="submit"> Conheca nossos best-sellers <img src="./img/Frame.png" width="10px" height="10px"  alt="conheca nossos best-sellers"></button>
+   </div>
+
+          <div class="header__img">
+            <img src="./img/profile_img-removebg.png" alt="O autor da obra" width="400px" height="400px">
+            <img src="./img/book.png" alt="A VIDA EXTREMAMENTE DURA" width="300px" height="400px">
+          </div>
+            
+        </div>
+  </header> 
+  <section>
+    <div class="section_title">
+      <div class="livros">
+        <div class="livro">
+          <img src="./img/1 1(2).png" alt="">
+        </div>
+        <p>
+          Ficcao moderna
+        </p>
+      </div>
+      <!---->
+   <div class="livros">
+    <div class="livro">
+      <img src="./img/1 1(3).png" alt="">
+    </div>
+    <p>
+      Midia Social
+    </p>
+   </div>
+   <!---->
+   <div class="livros">
+    <div class="livro">
+      <img src="./img/1 1.png" alt="">
+    </div>
+    <p> Suspense e suspense</p>
+   </div>
+<div class="livros">
+  <div class="livro">
+    <img src="./img/1 1(4).png" alt="">
+  </div>
+</div>
+    </div>
+    <p>
+      Fantesia
+    </p>
+    <!---->
+    <div class="livros">
+      <div class="livro">
+        <img src="./img/1 1(3).png" alt="">
+      </div>
+      <p>
+        <p>
+          Historia
+        </p>
+      </p>
+    </div>
+
+    <div class="livros">
+      <div class="liivro">
+        <img src="./img/Rectangle 4173(3).png" alt="">
+      </div>
+  <p>
+    Religiao
+  </p>
+    </div>
+  </section>
+  <div class="next">
+     <img src="./img/Frame.png" alt="">
+     <div class="linha"></div>
+     <img src="./img/NEXT.png" alt="">
+  </div>
+
+     <!--LIVROS QUE ESTAO EM PROMOCAO-->
+     <div class="bestseller">
+      <div class="seller">
+        <div class="text">
+          <p> 20% de desconto em livros selecionados</p>
+          <h1> Best -seller Livros de nao diccao!</h1>
+          <button>Compre agora</button>
+        </div>
+        <img src="./img/ADVERT-MEDIA.png" alt="">
+      </div>
+     </div>
+               <!--LIVROS RECENTES NA EMPRESA-->
+               <div class="chegaodos">
+                <div class="chegados_text">
+                  <h2>Recem-chegados</h2>
+                <img src="./img/NEXT.png" alt="">
+                </div>
+               </div>
+               <div class="livrosChegados">
+                <div class="livrosRcente">
+                  <img src="./img/Rectangle 4173(3).png" alt="">
+
+                </div>
+               <div class="recentetext">
+                <p> Por Arthur consalez</p>
+                <h3>Meu querido mais </h3>
+                <p> KZ 170,00 </p>
+             </div>
+            </div>
+            <!---->
+            <div class="LivrosRecente">
+              <img src="./img/Rectangle 4173.png" alt="">
+              <div class="recentetext">
+                <p> Por Arthur consalez</p>
+                <h3> Case do ceu</h3>
+                <p> KZ 170,00</p>
+              </div>
+            </div>
+            <!---->
+            <div class="LivrosRecente">
+              <img src="./img/1 1(4).png" alt="">
+              <div class="recentetext">
+                <p>Por Arthur Consalez</p>
+                <h3> A licao  da doenca</h3>
+                <p> KZ 170,00</p>
+              </div>
+            </div>
+            <div class="ofertas">
+              <div class="ofertas-text">
+                <h2> Ofertas do dia <span> 20:15: 45: 32</span></h2>
+                <img src="./img/NEXT.png" alt="">
+              </div>
+               <div class="ofertaing">
+                <img src="./img/Rectangle 4173(3).png" alt="">
+                <img src="./img/1 1.png" alt="">
+                <img src="./img/1.png" alt="">
+               </div>
+            </div>
+            <div class="livrodemais">
+              <h1> Livro  mais vendidos</h1>
+              <div class="vendidos">
+                <div class="vendidos_text">
+                  <p> Biografias</p>
+                  <p>Lideres e notaveis</p>
+                  <p> Biografias modernas</p>
+                  <p> Biografias esportivas</p>
+                  <p> Biografias dos Estudos unidos</p>
+                  <P>Accao e aventura</P>
+                  <span> Veja mais ></span>
+                </div>
+              </div>
+            </div>
+            <div class="vendidos_img">
+              <div class="livroR">
+                 <img src="./img/1 1(2).png" alt="">
+                 <div class="recentetext">
+                  <p>   Por Arthur Consalez</p>
+                  <h3> Meu querido mais</h3>
+                  <p>KZ 170,OO</p>
+                 </div>
+              </div>
+            </div>
+            <!---->
+            <div class="livroR">
+              <img src="./img/1 1(3).png" alt="">
+              <div class="recentetext">
+                <p> por Arthur Consalez</p>
+                <h3>  Meus querido mais</h3>
+                <p> KZ 170,00</p>
+              </div>
+            </div>
+         
+            <div class="livroR">
+              <img src="./img/1 1(4).png" alt="">
+              <div class="recentext">
+                <p> Por Arthur Consalez</p>
+                <h3> Meu querido mais</h3>
+                <p> KZ 170,00</p>
+              </div>
+            </div>
+            <div class="chegados">
+              <div class="chegados_text">
+                <h2> ultimas colecao</h2>
+                <img src="./img/NEXT.png" alt="">
+
+              </div>
+              <div class="livrosChegados">
+                <div class="livrosRecente">
+                  <img src="./img/Rectangle 4173.png" alt="">
+                  <div class="recentext">
+                    <p> Por Arthur Consalez</p>
+                    <h3>  Meu querido mais</h3>
+                    <p>  KZ 170,00</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!---->
+            <div class="LivroRecente">
+              <img src="./img/Rectangle 4173.png" alt="">
+              <div class="recentetext">
+                <p>Por Arthur Consalez</p>
+                <h3>Meu querido mais</h3>
+                <p>KZ 170,00</p>
+              </div>
+            </div>
+
+            <!--fundo-->
+            <div class="fundo">
+              <div class="primeiroicon">
+                <img src="./img/STAT-ICON(1).png" alt="">
+                <div class="paragrafo">
+                  <h2>Entrega gratuita</h2>
+                  <p>Para todos os adores acima de 9k</p>
+                </div>
+              </div>
+            <div class="segundoicon">
+              <img src="./img/customer-service 1.png" alt="">
+              <div class="paragrafo">
+                <h3>Atendimento ao cliente espec</h3>
+                <p> Para uma experiencia de compra</p>
+              </div>
+            </div>
+            <div class="Terceiroicon">
+              <img src="./img/value 1.png" alt="">   
+              <div class="paragrafo">
+                <h3> Valor incrivel</h3>
+                <p> Oferecemos preco competitivo</p>
+              </div>
+            </div>
+            <div class="quartoicon">
+              <img src="./img/STAT-ICON.png" alt="">
+              <h3>Pagamento seguro</h3>
+              <p> Pagamento 100% seguro</p>
+            </div>
+
+            <!-- Footer da pagina-->
+             <footer>
+              <div class="ajuda">
+                <h3>Ajuda</h3>
+                <p>Ajuda</p>
+                <p>Contate-nos</p>
+                <p>Ajuda de topicos</p>
+                <p>Garantia</p>
+                <p>Envio</p>
+                <p>  pick up da loja</p>
+                <p> Termos</p>
+              </div>
+              <div class="explorar">
+                <h3>Explorar</h3>
+                <p>sobre nos</p>
+                <p> Carreiras</p>
+                <p> Locais de loja</p>
+                <p> Eventos</p>
+                <p> Cartoes-presente</p>
+                <p>Sitemap</p>
+              </div>
+              <div class="links">
+                <h3> Conta</h3>
+                <p> Minha conta</p>
+                <p>Alertas de livros usados</p>
+                <p>listas de desejos</p>
+                <p>Parceiros</p>
+                <p>Seguranca</p>
+              </div>
+              <!--Formulario para o envio de mensagens-->
+
+              <div class="footerinput">
+                <h3> Receba as ultimas ofertas e actualizacoes por e-mail</h3>
+                  <div class="input">
+                    <input type="text" placeholder="Digite email" >
+                    <button>inscreva-se</button>
+                  </div>
+                  <p>  Ao se inscrever, voce concorda com a politica de Privacidade</p>
+              </div>
+             </footer>
+             <div class="footer">
+              <div class="primeirofooter">
+                <p>Siga-nos</p>
+                <ul class="footer_socials">
+                  <li>
+                    <a href=""> <i class="ri-facebook-fill" > </i></a>
+                  </li>
+                  <li>
+                    <a href=""> <i class="ri-twitter-fill"></i></a>
+                  </li>
+                  <li>
+                    <a href=""> <i class="ri-linkedin-fill"></i></a>
+                  </li>
+                  <li>
+                    <a href=""> <i class="ri-google-fill "></i></a>
+                  </li>
+              </ul>
+          </div>
+          <div class="segundofooter">
+            <img src="./img/LOGO.png" alt="">
+          </div>
+          <div class="terceiroicon">
+            <p> Nos aceitamos</p>
+            <img src="./img/payment 1.png" alt="">
+          </div>
+        </div>
+      <div class="copy">
+        <p>Copyright &Copf; 2025, </p>
+      </div>
+</body>
+
+
+  <div class="ofertas">
+            <h1> Ofertas <span> 20:15:45:32</span></h1>
+            <img src="./img/1 1(4).png" alt="">
+            <p> Por Arthur Conzalez</p>
+            <h3> Um Deus que odeia mulheres</h3>
+            <span> KZ 170,00</span>
+            <button> adicionar ao carrinho <img src="" alt=""></button>
+          </div>
+          <div class="ofertas1">
+            <img src="./img/Rectangle 4173(3).png" alt="">
+            <p>  Por Arthur Conzalez</p>
+            <h3> Um Deus que odeia mulheres</h3>
+            <span> KZ 170,00</span>
+            <button>adicionar ao carrinho</button>
