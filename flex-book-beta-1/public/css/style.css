@@ -164,6 +164,7 @@ section#hero {
     gap: 60px;
     color: white;
     font-family: Arial, Helvetica, sans-serif;
+    margin-bottom: 60px;
 
 
 }
@@ -212,5 +213,47 @@ div#conteudo  h1 {
 }
 
 /* Categorias */
+
+section#categorias  {
+
+}
+
+section#categorias h2 {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+#categoria-container {
+    display: flex;
+    gap: 20px;
+    max-width: 90%;
+    
+    margin: auto;
+}
+
+.circulo-imagem {
+    flex-basis: 350px;
+    padding: 20px;
+    
+}
+
+.circulo-imagem span {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card-categoria {
+    background-color: rgb(219, 201, 178);
+    border-radius: 50%;
+    text-align: center;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.card-categoria > img {
+    object-fit: cover;
+}
 
     

@@ -22,39 +22,39 @@
           <div class="circulo-imagem">
               <div class="card-categoria">
                 <img src="img/1 1(2).png" alt="">
-                <span>Suspense e suspense</span>
-            </div>       
+              </div>       
+              <span>Suspense e suspense</span>
           </div>
           
           <div class="circulo-imagem">
               <div class="card-categoria">
                 <img src="img/1 1(3).png" alt="">
-                <span>Midia Social</span>
-            </div>
+              </div>
+              <span>Midia Social</span>
            
           </div>
           
           <div class="circulo-imagem">
               <div class="card-categoria">
                 <img src="img/1 1(4).png" alt="">
-                <span>Ficção Moderna</span>
-            </div>
+              </div>
+              <span>Ficção Moderna</span>
            
           </div>
           
           <div class="circulo-imagem">
               <div class="card-categoria">
                 <img src="img/1 1.png" alt="">
-                <span>Ficção e Fantasia</span>
-            </div>
+              </div>
+              <span>Ficção e Fantasia</span>
             
           </div>
           
           <div class="circulo-imagem">
-              <div class="card-categoria">
+            <div class="card-categoria">
                 <img src="img/1.png" alt="">
-                  <span>História</span>
             </div>
+            <span>História</span>
           
           </div> 
         </div>
