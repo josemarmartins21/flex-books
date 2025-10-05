@@ -1,15 +1,216 @@
 @import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap');
 
-* {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-    font-family: 'Mulish', Arial, Helvetica, sans-serif;
+:root {
+    --font: 'Mulish', Arial;
 }
 
-/* Generals */
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    
+}
 
 body {
+    font-family: var(--font);
     min-height: 100vh;
+}
+
+/* Publicidade */
+.publicidade {
+    background-color: black;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 7px;
+    /* text-align: center;
+    justify-content: space-around; */
+    
+}
+
+.publicidade p a, ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+.publicidade ul li {
+    display: inline-block;
+}
+
+.publicidade p#ofertas {
+    text-align: left;
+    flex-grow: 1;
+}
+
+.publicidade p#desconto {
+    text-align: center;
+    flex-grow: 3;
+}
+
+.publicidade #lista {
+    flex-grow: 1;
+    padding-right: 8px;
+}
+
+
+ul li a {
+    
 
 }
+
+/* .publicidade p a {
+    color: white;
+    font-size: 100%;
+    text-decoration: none;
+}
+
+.publicidade p {
+    color: white;
+}
+
+.publicidade ul li a {
+    display: inline-block;
+    text-align: center;
+    align-items: center;
+    justify-content: space-around;
+    color: white;
+    text-decoration: none;
+}
+
+.publicidade ul {
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    align-items: center;
+
+} */
+
+
+/* Header */
+header {
+    background-color: #ffff;
+    padding: 10px 0;
+    
+}
+
+menu {
+    width: 80%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 20px;
+    font-size: 14px;
+}
+
+
+
+#logotipo-do-site {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 30px;
+
+}
+
+#logotipo-do-site img {
+    width: 100px;
+    cursor: pointer;
+}
+
+
+#pesquisa {
+    flex-grow: 3;
+    display: flex;
+    align-items: flex-end;
+
+}
+
+#pesquisa form {
+    flex-grow: 1;
+} 
+
+#pesquisa form input {
+    width: 100%;
+    padding: 8px;
+    outline: none;
+    border: none;
+    background-color: rgba(0, 0, 0, 0.089);
+ 
+}
+
+#uteis {
+    flex-grow: 1;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 33.328px;
+
+
+}
+
+#uteis a {
+    text-decoration: none;
+    color: black;
+}
+
+/* Hero */
+section#hero {
+    background-image:url(../../FUNDO.jpg);
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+
+
+}
+
+div#imagem-hero {
+    flex-basis: 520px;
+    height: 544.094px;
+    background:  url(/img/profile_img-removebg.png) no-repeat left bottom;
+    background-size: cover;
+    text-align: left;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+section#hero #autor {
+    width: 520px;
+
+}
+
+section#hero #livro {
+    width: 240px;
+    
+}
+
+div#conteudo {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: start;
+    gap: 10px;
+    flex-basis: 400px;
+}
+
+div#conteudo a {
+    padding: 10px;
+    background-color: orangered;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    color: white; 
+}
+
+div#conteudo  h1 {
+    font-size: 3em;
+}
+
+/* Categorias */
+
+    

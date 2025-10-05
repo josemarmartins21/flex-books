@@ -12,24 +12,32 @@ class ClienteController extends Controller
      */
     public function index()
     {
-        $dados = Cliente::all();
+        /* $dados = Cliente::all();
 
-        foreach ($dados as $dado) {
+       /*  foreach ($dados as $dado) {
             echo "Cliente nª $dado->id com nome " . $dado->nome . '<br>';
-        }
+        } */
 
         $cliente_22 = Cliente::find(23);
        /*  $cliente_22->update([
             'nome' => 'josemar Martins'
         ]); */
 
-        Cliente::create([
+        /* Cliente::create([
             'nome' => 'Julieta Martins',
             'telefone' => '+244 985247894',
             'email' => 'jurelma@email.com',
             'morada' => 'camama',
-        ]);
-        
+        ]); */
+
+        /* $numero = Cliente::chunk(200, function ($clientes) {
+            foreach ($clientes as $dado) {
+                $dado->morada = 'P.O. Box 259, 744 Dui, Ave';
+            }
+        });
+
+        echo $numero; */
+
         return view('clientes.index');
     }
 
