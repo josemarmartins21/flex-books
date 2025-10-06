@@ -215,7 +215,7 @@ div#conteudo  h1 {
 /* Categorias */
 
 section#categorias  {
-
+    margin-bottom: 200px;
 }
 
 section#categorias h2 {
@@ -250,10 +250,135 @@ section#categorias h2 {
     text-align: center;
     overflow: hidden;
     margin-bottom: 15px;
+
 }
 
 .card-categoria > img {
     object-fit: cover;
+    width: 120px;
+    object-position: top;
+
 }
+
+/* Hot */
+
+section#hot {
+    background-color: #FADAE7;
+    height: 380px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    max-width: 1000px;
+    margin: auto;
+    margin-bottom: 100px;
+    padding: 20px;
+}
+
+div#hot-conteudo {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: start;
+    flex: 0 1 350px;
+
+}
+
+div#hot-img {
+    flex: 0 1 550px;
+    text-align: right;
+}
+
+div#hot-conteudo h2 {
+    font-size: 2.5em;
+    font-weight: 800;
+}
+
+div#hot-conteudo a {
+    background-color: black;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    width: 180px;
+}
+
+/* Recem chegados */
+
+#recem-chegados {
+    height: 350px;
+    max-width: 1000px;
+    margin: auto;
+    margin-bottom: 100px;
+}
+
+#recem-chegados h2 {
+    margin-bottom: 25px;
+    font-size: 2.1em;
+}
+
+#recem-chegados-container {
+    height: 350px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.recem-chegados-card {
+    padding: 12px;
+    flex-grow: 1;
+
+}
+
+.img-recem-chegado img {
+    width: 100%;
+    height: 100%;
+    margin-bottom: 10px;
+}
+
+.recem-info span:first-child {
+    font-size: 11px;
+    
+}
+
+.recem-info h3 {
+    font-size: 13px;
+    font-weight: bolder;
+    margin-bottom: 15px;
+}
+
+
+.recem-info span:last-child {
+    color: #E3896F;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Ofertas do dia */
+section#ofertas-do-dia {
+    height: 320px;
+    background-color: #FBDDD3;
+    padding: 20px;
+}
+
+section#ofertas-do-dia h2 {
+    max-width: 80%;
+    margin: auto;
+    padding: 20px 0;
+}
+
+div#ofertas-container {
+    max-width: 80%;
+    margin: auto;
+    display: flex;
+    gap: 12px;
+
+}
+
+div.card-oferta {
+    background-color: #ffff;
+    display: flex;
+}
+
+
 
     

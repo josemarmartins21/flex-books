@@ -62,46 +62,143 @@
       
       <section id="hot">
         <div id="hot-conteudo">
-          <p><h4> 20% de desconto em livros selecionados </h4></p>
-
-          
+          <p>
+            20% de desconto em livros <br> selecionados 
+          </p>
+          <h2>Best-seller <br> Livros de não ficção!</h2>
+          <a href="#">Comprar agora</a>
+        </div>
 
         <div id="hot-img">
-          <h1>Best-seller livros <br>de não ficção</h1>
-      <button><a href="#">Comprar agora <img src="./img/Frame.png" alt=""></a></button>
-        </div>
-       <img src="./img/ADVERT-MEDIA.png" alt="">
-        
+          <img src="/img/1 1(2).png" alt="livro em alta">
         </div>
       </section> <!-- Fim da secção do que está em alta -->
 
-<nav>
-     <div class="recem-chegados">
-      <h3>Recem-chegados</h3>
-      <img src="./img/1 1(2).png" alt="">
-      <P> Por Arthur Gonzalez</P>
-      <strong> A História do sucesso</strong>
-      <span><P>KZ 170,00 </P></span>
-     </div>
-      <div class="Recem-chegados2">
-      <img src="./img/1 1(3).png" alt="">
-      <P> Por Sabela Hupter</P>
-      <strong> Um Deus que odeia mulheres</strong>
-      <span><P>KZ 99,00 </P></span>
-      </div>
-      <div class="Recem-chegado3">
-        <img src="./img/1 1(4).png" alt="">
-        <p> Por Gilberto Mills</p>
-        <strong> Casa do ceu e respiracao</strong>
-        <span> KZ80,00</span>
-      </div>
-      <div class="Recem-chegado4">
-        <img src="./img/1 1(4).png" alt="">
-        <p> Por Dana Chambers</p>
-        <strong> A licao de doenca</strong>
-        <span> KZ 145,00</span>
+<section id="recem-chegados">
+    <h2>Recem chegados</h2>
+    <div id="recem-chegados-container">
+        <div class="recem-chegados-card">
+            <div class="img-recem-chegado">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
 
-</nav>
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+        <div class="recem-chegados-card">
+            <div class="img-recem-chegado">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
+
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+        <div class="recem-chegados-card">
+            <div class="img-recem-chegado">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
+
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+        <div class="recem-chegados-card">
+            <div class="img-recem-chegado">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
+
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+        <div class="recem-chegados-card">
+            <div class="img-recem-chegado">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
+
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+    </div>
+</section> {{-- Fim da secção de descontos -}}
+
+{{-- Este comentário aqui não dá para ver pelo devTools --}}
+<section id="ofertas-do-dia">
+  <h2>Ofertas do dia 20: 15: 45: 32</h2>
+  <div id="ofertas-container">
+    <div class="card-oferta">
+      <div id="oferta-img">
+        <img src="/img/1 1(4).png" alt="oferta de livro">
+      </div>
+
+      <div id="oferta-conteudo">
+        <span>Por Arthur Gonzalez</span>
+        <h3>Um Deus que odeia mulheres</h3>
+
+        <p>
+          <span>Já vendido: 21/99</span>
+          <div id="barra">
+
+          </div>
+          <a href="#">Adicionar ao carrinho</a>
+        </p>
+      </div>  
+    </div>
+
+    <div class="card-oferta">
+      <div id="oferta-img">
+        <img src="/img/1 1(4).png" alt="oferta de livro">
+      </div>
+
+      <div id="oferta-conteudo">
+        <span>Por Arthur Gonzalez</span>
+        <h3>Um Deus que odeia mulheres</h3>
+
+        <p>
+          <span>Já vendido: 21/99</span>
+          <div id="barra">
+
+          </div>
+          <a href="#">Adicionar ao carrinho</a>
+        </p>
+      </div>  
+    </div>
+    
+    <div class="card-oferta">
+      <div id="oferta-img">
+        <img src="/img/1 1(4).png" alt="oferta de livro">
+      </div>
+
+      <div id="oferta-conteudo">
+        <span>Por Arthur Gonzalez</span>
+        <h3>Um Deus que odeia mulheres</h3>
+
+        <p>
+          <span>Já vendido: 21/99</span>
+          <div id="barra">
+
+          </div>
+          <a href="#">Adicionar ao carrinho</a>
+        </p>
+      </div>  
+    </div>
+   
+  </div>
+</section>
+
 
        
 
@@ -165,7 +262,7 @@
               <img src="./img/NEXT.png" alt=""> 
             
               <p> Por Gilberto Mils</p>
-              <strong> casa do ceu e respiracao</strong>
+              <strong> casa do ceu e rephp artisaspiracao</strong>
               <P> KZ 80,00</P>
             </div>
 
