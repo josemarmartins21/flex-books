@@ -23,6 +23,7 @@ body {
     display: flex;
     justify-content: space-between;
     padding: 3px 7px;
+    font-size: 14px;
     /* text-align: center;
     justify-content: space-around; */
     
@@ -274,23 +275,25 @@ div#hot-conteudo a {
     height: 350px;
     max-width: 1000px;
     margin: auto;
-    margin-bottom: 100px;
+    margin-bottom: 150px;
 }
 
 #recem-chegados h2 {
     margin-bottom: 25px;
     font-size: 2.1em;
+    
 }
 
 #recem-chegados-container {
     height: 350px;
     display: flex;
     align-items: flex-start;
-    gap: 10px;
+    justify-content: space-between;
+
 }
 
 .recem-chegados-card {
-    padding: 12px;
+    padding: 12px 12px 12px 0;
     flex-grow: 1;
 
 }
@@ -324,26 +327,124 @@ section#ofertas-do-dia {
     height: 320px;
     background-color: #FBDDD3;
     padding: 20px;
+    margin-bottom: 100px;
 }
 
 section#ofertas-do-dia h2 {
-    max-width: 80%;
+    max-width: 75%;
     margin: auto;
     padding: 20px 0;
 }
 
 div#ofertas-container {
-    max-width: 80%;
+    max-width: 75%;
     margin: auto;
     display: flex;
-    gap: 12px;
+    justify-content: space-between;
+    /* border: 2px solid black; */
 
 }
+
+
 
 div.card-oferta {
     background-color: #ffff;
+    padding: 12px;
     display: flex;
+    justify-content: space-between;
+    gap: 10px;
 }
+
+.oferta-conteudo {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: space-between;
+}
+
+.oferta-conteudo .barra-container {
+    height: 7px;
+    background-color: rgba(0, 0, 0, 0.13);
+}
+
+.oferta-conteudo .barra {
+    height: 100%;
+    width: 60%;
+    background-color: #E3896F;
+}
+
+.oferta-conteudo h3 {
+    font-size: .8em;
+}
+
+.oferta-conteudo span {
+    font-size: 14px;
+}
+
+.oferta-conteudo a {
+    background-color: black;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    width: 180px;
+}
+
+/* Livros mais vendidos*/
+section#mais-vendidos > h2, section#mais-vendidos {
+    max-width: 1000px;
+    margin: auto;
+
+}
+section#mais-vendidos {
+    height: 390px;
+}
+
+#mais-vendidos-container {
+    display: flex;
+    gap: 20px;
+    height: 350px;
+}
+ 
+#livros-mais-vendidos {
+    flex-grow: 1;
+    gap: 7px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+}
+
+div#mais-vendidos-lista ul li {
+    list-style-type: none;
+    margin-bottom: 8px;
+}
+
+div#mais-vendidos-lista {
+    background-color: #FEF4D9;
+    padding: 20px;
+    flex-grow: 1;
+}
+
+#livros-mais-vendidos {
+    flex-grow: 3;
+}
+
+#livros-mais-vendidos .recem-chegados-card  {
+    padding: 0; 
+    flex-basis: 170px;
+    flex-grow: 0;
+}
+
+#livros-mais-vendidos .recem-chegados-card .img-mais-vendido {
+    width: 100%;
+}
+
+#livros-mais-vendidos .recem-chegados-card .img-mais-vendido img {
+    width: 100%;
+}
+
+
+
 
 
 

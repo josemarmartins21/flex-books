@@ -140,159 +140,132 @@
   <h2>Ofertas do dia 20: 15: 45: 32</h2>
   <div id="ofertas-container">
     <div class="card-oferta">
-      <div id="oferta-img">
+      <div class="oferta-img">
         <img src="/img/1 1(4).png" alt="oferta de livro">
       </div>
 
-      <div id="oferta-conteudo">
+      <div class="oferta-conteudo">
         <span>Por Arthur Gonzalez</span>
         <h3>Um Deus que odeia mulheres</h3>
 
         <p>
           <span>Já vendido: 21/99</span>
-          <div id="barra">
-
-          </div>
-          <a href="#">Adicionar ao carrinho</a>
-        </p>
-      </div>  
-    </div>
-
-    <div class="card-oferta">
-      <div id="oferta-img">
-        <img src="/img/1 1(4).png" alt="oferta de livro">
-      </div>
-
-      <div id="oferta-conteudo">
-        <span>Por Arthur Gonzalez</span>
-        <h3>Um Deus que odeia mulheres</h3>
-
-        <p>
-          <span>Já vendido: 21/99</span>
-          <div id="barra">
-
-          </div>
-          <a href="#">Adicionar ao carrinho</a>
-        </p>
-      </div>  
-    </div>
-    
-    <div class="card-oferta">
-      <div id="oferta-img">
-        <img src="/img/1 1(4).png" alt="oferta de livro">
-      </div>
-
-      <div id="oferta-conteudo">
-        <span>Por Arthur Gonzalez</span>
-        <h3>Um Deus que odeia mulheres</h3>
-
-        <p>
-          <span>Já vendido: 21/99</span>
-          <div id="barra">
-
-          </div>
-          <a href="#">Adicionar ao carrinho</a>
-        </p>
-      </div>  
-    </div>
-   
-  </div>
-</section>
-
-
-       
-
-  <div class="ofertas">
-    <h1> Ofertas <span> 20:15:45:32</span></h1>
-    <img src="./img/1 1(4).png" alt="">
-    <p> Por Arthur Conzalez</p>
-    <h3> Um Deus que odeia mulheres</h3>
-    <span> KZ 170,00</span>
-    <button> adicionar ao carrinho <img src="" alt=""></button>
-  </div>
-
-
-  <div class="ofertas1">
-    <img src="./img/Rectangle 4173(3).png" alt="">
-    <p>  Por Arthur Conzalez</p>
-    <h3> Um Deus que odeia mulheres</h3>
-    <span> KZ 170,00</span>
-    <button>adicionar ao carrinho</button>
-
-
-    <div class="ofertas">
-      <h1> Ofertas <span> 20:15:45:32</span></h1>
-      <img src="./img/1 1(4).png" alt="">
-      <p> Por Arthur Conzalez</p>
-      <h3> Um Deus que odeia mulheres</h3>
-      <span> KZ 170,00</span>
-      <button> adicionar ao carrinho <img src="" alt=""></button>
-    </div>
-
-
-    <div class="ofertas1">
-      <img src="./img/Rectangle 4173(3).png" alt="">
-      <p>  Por Arthur Conzalez</p>
-      <h3> Um Deus que odeia mulheres</h3>
-      <span> KZ 170,00</span>
-      <button>adicionar ao carrinho</button>
-
-         
-        
-          <div class="livros_vendidos">
-            <h1> Livros mais vendidos</h1>
-            <p> Biografias Históricas</p>
-           <p> Lideres e notaveis <img src="./img/Frame.png" alt=""></p> 
-            <p>  Biografias modernas</p>
-            <p>  Biografias esportivas</p>
-            <p> Biografias dos Estados Unidos</p>
-            <p> Acao e aventura</p>
-            <p>Veja mais ></p>
-
-            <div class="livros1200">
-              <img src="./img/Rectangle 4173(3).png" alt="">
-              <p> Por Glenna Berge</p>
-              <strong> Cercado por idiotas</strong>
-              <p> KZ 120,00</p>
+          <div class="barra-container">
+            <div class="barra">
             </div>
-
-            <div class="livros1300">
-              
-              <img src="./img/1.png" alt="">
-              <img src="./img/NEXT.png" alt=""> 
-            
-              <p> Por Gilberto Mils</p>
-              <strong> casa do ceu e rephp artisaspiracao</strong>
-              <P> KZ 80,00</P>
-            </div>
-
           </div>
+          <a href="#">Adicionar ao carrinho</a>
+        </p>
+      </div>  
+    </div>
+    <div class="card-oferta">
+      <div class="oferta-img">
+        <img src="/img/1 1(4).png" alt="oferta de livro">
+      </div>
 
+      <div class="oferta-conteudo">
+        <span>Por Arthur Gonzalez</span>
+        <h3>Um Deus que odeia mulheres</h3>
+
+        <p>
+          <span>Já vendido: 21/99</span>
+          <div class="barra-container">
+            <div class="barra">
+            </div>
+          </div>
+          <a href="#">Adicionar ao carrinho</a>
+        </p>
+      </div>  
+    </div>
+    <div class="card-oferta">
+      <div class="oferta-img">
+        <img src="/img/1 1(4).png" alt="oferta de livro">
+      </div>
+
+      <div class="oferta-conteudo">
+        <span>Por Arthur Gonzalez</span>
+        <h3>Um Deus que odeia mulheres</h3>
+
+        <p>
+          <span>Já vendido: 21/99</span>
+          <div class="barra-container">
+            <div class="barra">
+            </div>
+          </div>
+          <a href="#">Adicionar ao carrinho</a>
+        </p>
+      </div>  
+    </div>
+  </div>
+</section> {{-- Fim da secção ofertas --}}
+
+<section id="mais-vendidos">
+  <h2> Livros mais vendidos</h2>
+
+  <div id="mais-vendidos-container">
+    <div id="mais-vendidos-lista">
+        <ul>
+          <li>Biografias históricas</li>
+          <li>Líderes e notáveis</li>
+          <li>Biografias modernas</li>
+          <li>Biografias esportivas</li>
+          <li>Biografias dos Estados Unidos</li>
+          <li> Ação e aventura</li>
+        </ul>
+
+        <div id="ver-mais">
+          <a href="#">Veja mais</a>
         </div>
-      </div>
-  
-    <div class="ultimas">
-      <h1>Ultimas colecoes</h1>
-      <div class="lista-vendas">
-        <img src="./img/1 1(3).png" alt="">
-        <p> <i> Arthur Conzalez</i></p>
-        <strong> A historia do sucesso</strong>
-        <span> <P>KZ 170,OO </P></span>
-      </div>
-
-       <div class="LIVRO-TEXTO">
-        <img src="./img/1 1(4).png" alt="">
-        <p> <i> Por Sabela Hupter</i></p>
-        <strong> um Deus que odeia mulheres</strong>
-        <p>KZ 99,OOO</p>
-       </div>
-
-       <div class="LIVRO2">
-        <img src="./img/1 1(4).png" alt="">
-        <p><i> Por Dona Chambers</i></p>
-        <strong> A licao da doenca</strong>
-        <p> KZ 14500</p>
-       </div>
     </div>
 
+    <div id="livros-mais-vendidos">
+    <div class="recem-chegados-card">
+            <div class="img-mais-vendido">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
+
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+    <div class="recem-chegados-card">
+            <div class="img-mais-vendido">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
+
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+    <div class="recem-chegados-card">
+            <div class="img-mais-vendido">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
+
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+    <div class="recem-chegados-card">
+            <div class="img-mais-vendido">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
+
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+    </div>
+    </div>
+
+</section>
+      
 @endsection
