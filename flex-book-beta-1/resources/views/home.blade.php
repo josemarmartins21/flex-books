@@ -2,6 +2,7 @@
 @section('titulo', 'Flex Books')
 
 @section('conteudo')
+    {{  }}
     <section id="hero">
         <div id="conteudo">
           <p>Livro de best-sellers internacionalmente</p>
@@ -16,8 +17,7 @@
       </section> <!-- Fim do hero  -->
 
       <section id="categorias">
-        <h2>Compra por categoria</h2>
-
+        <h2>Livro por categoria</h2>
         <div id="categoria-container">          
           <div class="circulo-imagem">
               <div class="card-categoria">
@@ -63,10 +63,10 @@
       <section id="hot">
         <div id="hot-conteudo">
           <p>
-            20% de desconto em livros <br> selecionados 
+            O livro mais baixado este mês
           </p>
           <h2>Best-seller <br> Livros de não ficção!</h2>
-          <a href="#">Comprar agora</a>
+          <a href="#">Saber mais</a>
         </div>
 
         <div id="hot-img">
@@ -75,7 +75,7 @@
       </section> <!-- Fim da secção do que está em alta -->
 
 <section id="recem-chegados">
-    <h2>Recem chegados</h2>
+    <h2>Recem publicados</h2>
     <div id="recem-chegados-container">
         <div class="recem-chegados-card">
             <div class="img-recem-chegado">
@@ -85,7 +85,7 @@
             <div class="recem-info">
               <span>Por Sabela Hupter</span>
               <h3>A História do sucesso</h3>
-              <span>KZ 170,00 </span>
+              <span>2020-05-07</span>
             </div>
          </div>
         <div class="recem-chegados-card">
@@ -137,7 +137,7 @@
 
 {{-- Este comentário aqui não dá para ver pelo devTools --}}
 <section id="ofertas-do-dia">
-  <h2>Ofertas do dia 20: 15: 45: 32</h2>
+  <h2>Recomendados</h2>
   <div id="ofertas-container">
     <div class="card-oferta">
       <div class="oferta-img">
@@ -200,7 +200,7 @@
 </section> {{-- Fim da secção ofertas --}}
 
 <section id="mais-vendidos">
-  <h2> Livros mais vendidos</h2>
+  <h2>Best-sellers</h2>
 
   <div id="mais-vendidos-container">
     <div id="mais-vendidos-lista">

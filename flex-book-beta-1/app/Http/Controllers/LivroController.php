@@ -11,7 +11,7 @@ class LivroController extends Controller
      */
     public function index()
     {
-        //
+        return view('livros.index');
     }
 
     /**
@@ -19,7 +19,7 @@ class LivroController extends Controller
      */
     public function create()
     {
-        //
+        return view('livros.create');
     }
 
     /**
@@ -60,5 +60,10 @@ class LivroController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function categoria()
+    {
+        return view('livros.categorias');
     }
 }

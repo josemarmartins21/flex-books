@@ -11,13 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('clientes', function (Blueprint $table) {
+        Schema::create('livros', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->string('nome', 50);
-            $table->string('telefone', 14);
-            $table->string('email');
-            $table->string('morada', 50);
+            $table->string('titulo');
+            $table->string('categoria');
+            $table->date('data_lancamento');
+            $table->string('imagem');
+            /* $table->foreignId('user_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate(); */
         });
     }
 
@@ -26,6 +27,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('clientes');
+        Schema::dropIfExists('livros');
     }
 };
