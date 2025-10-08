@@ -526,12 +526,6 @@ div#footer-baixo {
     border-top: 1px solid rgba(0, 0, 0, 0.185);
 }
 
-div#footer-baixo > #redes-sociais {
-    border-right: 1px solid rgba(0, 0, 0, 0.185);
-    flex-grow: 5;
-    height: 110px;
-}
-
 div#footer-baixo > #copyright {
     border-right: 1px solid rgba(0, 0, 0, 0.185);
     flex-basis: 350px;
@@ -565,6 +559,60 @@ footer p {
     
 }
 
+
+/* Redes sociais */
+
+div#footer-baixo > #redes-sociais {
+    border-right: 1px solid rgba(0, 0, 0, 0.185);
+    flex-grow: 5;
+    height: 110px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    padding-right: 100px;
+    gap: 10px;
+}
+
+#redes-sociais h3 {
+    font-size: .9em;
+    width: 106.531px;
+    text-align: center;
+}
+#redes-sociais div#redes {
+    font-size: .9em;
+}
+
+div#footer-baixo > #redes-sociais a {
+    border: 1px solid rgba(0, 0, 0, 0.185);
+    padding: 5px;
+}
+
+#redes-sociais a  i {
+    color: rgba(0, 0, 0, 0.788);
+    font-size: 18px;
+}
+
+/* Metódos de pagamento */
+
+#metodos-de-pagamento {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+#metodos-de-pagamento p {
+    margin: 0;
+    font-size: 14px;
+}
+
+#metodos-de-pagamento #metodos i {
+    font-size: 24px;
+    color: black;
+}
 
 
 

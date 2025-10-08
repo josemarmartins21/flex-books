@@ -90,7 +90,7 @@
          </div>
         <div class="recem-chegados-card">
             <div class="img-recem-chegado">
-              <img src="./img/1 1(2).png" alt="">
+              <img src="./img/1 1(3).png" alt="">
             </div>
 
             <div class="recem-info">
@@ -101,7 +101,7 @@
          </div>
         <div class="recem-chegados-card">
             <div class="img-recem-chegado">
-              <img src="./img/1 1(2).png" alt="">
+              <img src="./img/1 1.png" alt="">
             </div>
 
             <div class="recem-info">
@@ -112,7 +112,7 @@
          </div>
         <div class="recem-chegados-card">
             <div class="img-recem-chegado">
-              <img src="./img/1 1(2).png" alt="">
+              <img src="./img/1 1(4).png" alt="">
             </div>
 
             <div class="recem-info">
@@ -123,7 +123,7 @@
          </div>
         <div class="recem-chegados-card">
             <div class="img-recem-chegado">
-              <img src="./img/1 1(2).png" alt="">
+              <img src="./img/1 1(3).png" alt="">
             </div>
 
             <div class="recem-info">
@@ -221,7 +221,7 @@
     <div id="livros-mais-vendidos">
     <div class="recem-chegados-card">
             <div class="img-mais-vendido">
-              <img src="./img/1 1(2).png" alt="">
+              <img src="./img/1 1(4).png" alt="">
             </div>
 
             <div class="recem-info">
@@ -243,7 +243,7 @@
          </div>
     <div class="recem-chegados-card">
             <div class="img-mais-vendido">
-              <img src="./img/1 1(2).png" alt="">
+              <img src="./img/1 1.png" alt="">
             </div>
 
             <div class="recem-info">
@@ -254,7 +254,7 @@
          </div>
     <div class="recem-chegados-card">
             <div class="img-mais-vendido">
-              <img src="./img/1 1(2).png" alt="">
+              <img src="./img/1 1(3).png" alt="">
             </div>
 
             <div class="recem-info">
@@ -284,7 +284,7 @@
          </div>
         <div class="recem-chegados-card">
             <div class="img-recem-chegado">
-              <img src="./img/1 1(2).png" alt="">
+              <img src="./img/1 1(4).png" alt="">
             </div>
 
             <div class="recem-info">
@@ -295,7 +295,7 @@
          </div>
         <div class="recem-chegados-card">
             <div class="img-recem-chegado">
-              <img src="./img/1 1(2).png" alt="">
+              <img src="./img/1 1.png" alt="">
             </div>
 
             <div class="recem-info">
@@ -306,7 +306,7 @@
          </div>
         <div class="recem-chegados-card">
             <div class="img-recem-chegado">
-              <img src="./img/1 1(2).png" alt="">
+              <img src="./img/1 1(3).png" alt="">
             </div>
 
             <div class="recem-info">
@@ -317,7 +317,7 @@
          </div>
         <div class="recem-chegados-card">
             <div class="img-recem-chegado">
-              <img src="./img/1 1(2).png" alt="">
+              <img src="./img/1 1(4).png" alt="">
             </div>
 
             <div class="recem-info">

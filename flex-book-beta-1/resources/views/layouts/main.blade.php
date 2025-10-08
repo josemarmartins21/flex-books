@@ -115,10 +115,9 @@
         <h3>Siga-nos</h3>
 
         <div id="redes">
-          <a href="#">Facebook</a>
-          <a href="#">Twitter</a>
-          <a href="#">Instagram</a>
-          <a href="#">YouTube</a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-square-instagram"></i></a>
         </div>
       </div>
 
@@ -133,9 +132,9 @@
         <p>Nós aceitamos</p>
         
         <div id="metodos">
-          <a href="#">Visa</a>
-          <a href="#">MaterCard</a>
-          <a href="#">PayPal</a>
+          <a href="#"><i class="fa-brands fa-cc-visa"></i></a>
+          <a href="#"><i class="fa-brands fa-cc-mastercard"></i></a>
+          <a href="#"><i class="fa-brands fa-cc-paypal"></i></a>
         </div>
       </div>
     </div>
