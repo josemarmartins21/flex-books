@@ -4,6 +4,8 @@
     --font: 'Mulish', Arial;
 }
 
+/* Generals */
+
 * {
     margin: 0px;
     padding: 0px;
@@ -14,6 +16,16 @@
 body {
     font-family: var(--font);
     min-height: 100vh;
+    /* line-height: 1.5em; */
+
+}
+
+p {
+    line-height: 1.5em;
+}
+
+h2 {
+    font-size: 1.8em;
 }
 
 /* Publicidade */
@@ -24,8 +36,6 @@ body {
     justify-content: space-between;
     padding: 3px 7px;
     font-size: 14px;
-    /* text-align: center;
-    justify-content: space-around; */
     
 }
 
@@ -255,7 +265,6 @@ div#hot-img {
 }
 
 div#hot-conteudo h2 {
-    font-size: 2.5em;
     font-weight: 800;
 }
 
@@ -271,20 +280,19 @@ div#hot-conteudo a {
 
 /* Recem chegados */
 
-#recem-chegados {
+#recem-chegados, #ultimas-colecoes {
     height: 350px;
     max-width: 1000px;
     margin: auto;
     margin-bottom: 150px;
 }
 
-#recem-chegados h2 {
+#recem-chegados h2, #ultimas-colecoes h2 {
     margin-bottom: 25px;
-    font-size: 2.1em;
     
 }
 
-#recem-chegados-container {
+#recem-chegados-container, #ultimas-colecoes-container {
     height: 350px;
     display: flex;
     align-items: flex-start;
@@ -394,10 +402,13 @@ div.card-oferta {
 section#mais-vendidos > h2, section#mais-vendidos {
     max-width: 1000px;
     margin: auto;
-
+    margin-bottom: 50px;
+    
 }
+
 section#mais-vendidos {
     height: 390px;
+    margin-bottom: 80px;
 }
 
 #mais-vendidos-container {
@@ -441,6 +452,117 @@ div#mais-vendidos-lista {
 
 #livros-mais-vendidos .recem-chegados-card .img-mais-vendido img {
     width: 100%;
+}
+
+/* Footer / Serviços */
+div#servicos {
+    height: 90px;
+    background-color: black;
+}
+
+footer {
+    display: flex;
+    flex-direction: column;
+    height: 65vh;
+    margin-top: 50px;
+}
+
+
+footer h3 {
+    font-size: 1.05em;
+}
+
+div#footer-topo {
+    display: flex;
+    gap: 28px;
+    min-height: 60%;
+    padding: 10px;
+}
+
+div#links {
+    display: flex;
+    padding-left: 180px;
+    padding-right: 30px;
+    flex-grow: 3;
+    height: 190px;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: space-between;
+
+}
+
+div#links h3 {
+    margin-bottom: 25px;
+}
+
+div#links ul li {
+    list-style-type: none;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+
+div#formulario {
+    flex-grow: 1;
+    height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+div#inscrever-se p {
+    font-size: 12px;
+    color: #797171cc;
+    margin-top: 10px;
+}
+
+div#footer-baixo {
+    min-height: 30%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-top: 1px solid rgba(0, 0, 0, 0.185);
+}
+
+div#footer-baixo > #redes-sociais {
+    border-right: 1px solid rgba(0, 0, 0, 0.185);
+    flex-grow: 5;
+    height: 110px;
+}
+
+div#footer-baixo > #copyright {
+    border-right: 1px solid rgba(0, 0, 0, 0.185);
+    flex-basis: 350px;
+    height: 110px;
+    position: relative;
+}
+
+#img-copy {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+div#footer-baixo > #copyright img {
+    width: 100px;
+} 
+
+div#footer-baixo > #metodos-de-pagamento {
+    flex-grow: 5;
+    height: 110px;
+}
+
+footer p {
+    text-align: center;
+    width: 305px;
+    height: 10%;
+    margin: auto;
+    font-size: 12px;
+    
+    
 }
 
 

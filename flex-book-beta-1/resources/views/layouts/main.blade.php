@@ -46,76 +46,103 @@
     <main>
         @yield('conteudo') {{-- Conteúdo principal das paginas do site --}}
     </main>
-            <!-- Footer da pagina-->
-             <footer>
-              <div class="ajuda">
-                <h3>Ajuda</h3>
-                <p>Ajuda</p>
-                <p>Contate-nos</p>
-                <p>Ajuda de topicos</p>
-                <p>Garantia</p>
-                <p>Envio</p>
-                <p>  pick up da loja</p>
-                <p> Termos</p>
-              </div>
-              <div class="explorar">
-                <h3>Explorar</h3>
-                <p>sobre nos</p>
-                <p> Carreiras</p>
-                <p> Locais de loja</p>
-                <p> Eventos</p>
-                <p> Cartoes-presente</p>
-                <p>Sitemap</p>
-              </div>
-              <div class="links">
-                <h3> Conta</h3>
-                <p> Minha conta</p>
-                <p>Alertas de livros usados</p>
-                <p>listas de desejos</p>
-                <p>Parceiros</p>
-                <p>Seguranca</p>
-              </div>
-              <!--Formulario para o envio de mensagens-->
+    <div id="servicos">
 
-              <div class="footerinput">
-                <h3> Receba as ultimas ofertas e actualizacoes por e-mail</h3>
-                  <div class="input">
-                    <input type="text" placeholder="Digite email" >
-                    <button>inscreva-se</button>
-                  </div>
-                  <p>  Ao se inscrever, voce concorda com a politica de Privacidade</p>
-              </div>
-             </footer>
-             <div class="footer">
-              <div class="primeirofooter">
-                <p>Siga-nos</p>
-                <ul class="footer_socials">
-                  <li>
-                    <a href=""> <i class="ri-facebook-fill" > </i></a>
-                  </li>
-                  <li>
-                    <a href=""> <i class="ri-twitter-fill"></i></a>
-                  </li>
-                  <li>
-                    <a href=""> <i class="ri-linkedin-fill"></i></a>
-                  </li>
-                  <li>
-                    <a href=""> <i class="ri-google-fill "></i></a>
-                  </li>
-              </ul>
-          </div>
-          <div class="segundofooter">
-            <img src="./img/LOGO.png" alt="">
-          </div>
-          <div class="terceiroicon">
-            <p> Nos aceitamos</p>
-            <img src="./img/payment 1.png" alt="">
-          </div>
+    </div>
+   <footer>
+    <div id="footer-topo">
+      <div id="links">
+        <div class="footer-container">
+          <h3>Ajuda</h3>
+          <ul class="footer-item" >
+            <li>Contate-nos</li>
+            <li>Ajuda tópicos</li>
+            <li>Garantia</li>
+            <li>Termos</li>
+          </ul>
         </div>
-      <div class="copy">
-        <p>Copyright &Copf; 2025, </p>
-      </div>
-    </footer>
 
+        <div class="footer-container">
+          <h3>Sobre nós</h3>
+          <ul class="footer-item">
+            <li>Sobre nós</li>
+            <li>Carreiras</li>
+            <li>Eventos</li>
+            <li>Locais da loja</li>
+          </ul>
+        </div>
+
+        <div class="footer-container">
+          <h3>Links rápidos</h3>
+          <ul class="footer-item">
+            <li>Procurar</li>
+            <li>Sobre nós</li>
+            <li> Torne-se um revendedor</li>
+            <li>Contate-nos</li>
+            <li>Termos de Serviço</li>
+          </ul>
+        </div>
+
+        <div class="footer-container">
+          <h3>Conta</h3>
+          <ul class="footer-item">
+            <li>Minha conta</li>
+            <li>Alertas de livros usados</li>
+            <li>Lista de desejos</li>
+            <li>Parceiros</li>
+            <li>Segurança</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="formulario">
+        <h3> Receba as últimas ofertas e <br> Atualizações por e-mail</h3>
+
+        <div id="inscrever-se">
+          <form action="" method="POST" id="newlester">
+            <input type="email" name="email" id="email" placeholder="Digite o email" required>
+            <button type="submit">Inscrever-se</button>
+          </form>
+          <p>
+             Ao se inscrever, você concorda com a Política de Privacidade
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer-baixo">
+      <div id="redes-sociais">
+        <h3>Siga-nos</h3>
+
+        <div id="redes">
+          <a href="#">Facebook</a>
+          <a href="#">Twitter</a>
+          <a href="#">Instagram</a>
+          <a href="#">YouTube</a>
+        </div>
+      </div>
+
+      <div id="copyright">
+        <div id="img-copy">
+          <img src="/img/LOGO.png" alt="Logotipo do site">
+        </div>
+
+      </div>
+      
+      <div id="metodos-de-pagamento">
+        <p>Nós aceitamos</p>
+        
+        <div id="metodos">
+          <a href="#">Visa</a>
+          <a href="#">MaterCard</a>
+          <a href="#">PayPal</a>
+        </div>
+      </div>
+    </div>
+    
+    <p>
+      Copyright © 2025, Cesaltino Felix
+    </p>
+  </footer>
   </body>
 </html>

@@ -265,7 +265,67 @@
          </div>
     </div>
     </div>
+</section> {{-- Fim da secção livros mais vendidos --}}
 
-</section>
-      
+<section id="ultimas-colecoes">
+  <h2>Últimas coleções</h2>
+
+  <div id="ultimas-colecoes-container">
+     <div class="recem-chegados-card">
+            <div class="img-recem-chegado">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
+
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+        <div class="recem-chegados-card">
+            <div class="img-recem-chegado">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
+
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+        <div class="recem-chegados-card">
+            <div class="img-recem-chegado">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
+
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+        <div class="recem-chegados-card">
+            <div class="img-recem-chegado">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
+
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+        <div class="recem-chegados-card">
+            <div class="img-recem-chegado">
+              <img src="./img/1 1(2).png" alt="">
+            </div>
+
+            <div class="recem-info">
+              <span>Por Sabela Hupter</span>
+              <h3>A História do sucesso</h3>
+              <span>KZ 170,00 </span>
+            </div>
+         </div>
+  </div>
+</section> {{-- Fim da secção últimas coleções --}}
 @endsection
