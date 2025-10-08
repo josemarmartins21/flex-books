@@ -614,6 +614,17 @@ div#footer-baixo > #redes-sociais a {
     color: black;
 }
 
+/* Create */
+section#create {
+    height: 85vh;
+    max-width: 800px;
+    margin: auto;
+}
+
+section#create h1 {
+    text-align: center;
+}
+
 
 
 
