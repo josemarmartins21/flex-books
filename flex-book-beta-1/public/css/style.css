@@ -223,6 +223,7 @@ section#categorias h2 {
 
 .card-categoria {
     background-color: rgb(219, 201, 178);
+    display: block;
     border-radius: 50%;
     text-align: center;
     overflow: hidden;

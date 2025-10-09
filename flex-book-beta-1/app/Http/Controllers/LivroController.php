@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Livro;
+use Exception;
 use Illuminate\Http\Request;
 
 class LivroController extends Controller
@@ -25,9 +27,11 @@ class LivroController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store()
     {
-        //
+        $request = json_decode(file_get_contents('php://input'), true);
+        
+        dd($request);
     }
 
     /**
@@ -65,5 +69,23 @@ class LivroController extends Controller
     public function categoria()
     {
         return view('livros.categorias');
+    }
+
+    // Mostrar categoria
+    public function showCategory(string $categoria)
+    {
+        try {
+
+            $livros = Livro::buscarCategoria($categoria);
+           /*  print_r($livros);
+
+         
+
+            die; */
+            return view('livros.show_category', ['livros' => $livros]);
+           
+        } catch (Exception $err) {
+            back()->with('msg', "Erro: Categoria não encontrada " . $err->getMessage());
+        }
     }
 }

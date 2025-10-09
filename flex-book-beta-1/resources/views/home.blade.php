@@ -2,12 +2,11 @@
 @section('titulo', 'Flex Books')
 
 @section('conteudo')
-    {{  }}
     <section id="hero">
         <div id="conteudo">
           <p>Livro de best-sellers internacionalmente</p>
           <h1>Plano de 2 Semanas para saltar Sua cura </h1>
-          <span> Confira o  novo livro do Dr.Martin para descobrir como <p>se manter saudável e apoior o corpo.</p></span>
+          <span> Confira o  novo livro do {{ $livro_destacado[0]->autor }} para descobrir como <p>se manter saudável e apoior o corpo.</p></span>
           <a href="#">Conheça nossos best-sellers <img src="/img/Frame.png" width="12px" alt=""></a>
         </div>
 
@@ -20,40 +19,40 @@
         <h2>Livro por categoria</h2>
         <div id="categoria-container">          
           <div class="circulo-imagem">
-              <div class="card-categoria">
+              <a class="card-categoria" href="/livro/desenvolvimento pessoal">
                 <img src="img/1 1(2).png" alt="">
-              </div>       
+              </a>       
               <span>Suspense e suspense</span>
           </div>
           
           <div class="circulo-imagem">
-              <div class="card-categoria">
+              <a class="card-categoria" href="/">
                 <img src="img/1 1(3).png" alt="">
-              </div>
+              </a>
               <span>Midia Social</span>
            
           </div>
           
           <div class="circulo-imagem">
-              <div class="card-categoria">
+              <a class="card-categoria" href="#">
                 <img src="img/1 1(4).png" alt="">
-              </div>
+              </a>
               <span>Ficção Moderna</span>
            
           </div>
           
           <div class="circulo-imagem">
-              <div class="card-categoria">
+              <a class="card-categoria" href="#">
                 <img src="img/1 1.png" alt="">
-              </div>
+              </a>
               <span>Ficção e Fantasia</span>
             
           </div>
           
           <div class="circulo-imagem">
-            <div class="card-categoria">
+            <a class="card-categoria" href="#">
                 <img src="img/1.png" alt="">
-            </div>
+            </a>
             <span>História</span>
           
           </div> 

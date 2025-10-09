@@ -9,3 +9,5 @@ Route::get('/livros', [LivroController::class, 'index'])->name('livros.index');
 Route::get('/categorias', [LivroController::class, 'categoria'])->name('livros.categoria');
 
 Route::get('/livros/create', [LivroController::class, 'create'])->name('livros.create');
+
+Route::get('/livro/{categoria}', [LivroController::class, 'showCategory'])->name('livros.show_categoria');
