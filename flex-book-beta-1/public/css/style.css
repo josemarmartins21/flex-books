@@ -1,7 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap');
 
+/*
+
+    Paleta
+    Cor-principal - #014034
+    Cor-de-destaque - #F2522E
+    cor tercearia - #F27E63
+    cor de cards - #F2F2F2
+
+*/
+
 :root {
     --font: 'Mulish', Arial;
+    --Cor-principal: #014034;
+    --Cor-de-destaque: #F2522E;
+    --cor-tercearia: #F27E63;
+    --cor-de-cards: #F2F2F2;
 }
 
 /* Generals */
@@ -134,7 +148,9 @@ menu {
 
 /* Hero */
 section#hero {
-    background-image:url(../../FUNDO-novo.jpg);
+    background-image:url(https://i.pinimg.com/736x/2a/f1/53/2af1537188cc5f14dc53c7122c9721b7.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
     height: 70vh;
     display: flex;
     justify-content: center;
@@ -455,6 +471,123 @@ div#mais-vendidos-lista {
     width: 100%;
 }
 
+/* Categoria */
+section#categoria {
+    max-width: 69%;
+    padding: 20px;
+    margin: auto;
+    margin-bottom: 100px;
+   
+    h2 {
+        margin: 35px 0 35px 0;
+    }
+
+    div.categoria-container {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 30px;
+        
+
+        a.categoria-livro {
+            flex-basis: 200px;
+            min-height: 350px;
+            text-decoration: none;
+            padding: 10px;
+            transition: background-color .5s;
+            
+
+                div.img-categoria {
+                    aspect-ratio: 2/3;
+                    object-fit: cover;
+                    
+                    img {
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+
+                h3 {
+                    margin-top: 20px;
+                    font-weight: 600;
+                    color: black;
+                }
+        }
+
+        a.categoria-livro:hover {
+            background-color: rgba(0, 0, 0, 0.158);
+        }
+    }
+}
+
+/**************************** SHOW ************************/
+section#show {
+    max-width: 80%;
+    margin: 70px auto 100px auto;
+    
+    
+
+    div#descricao {
+
+        p {
+            text-align: justify;
+            text-indent: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 15px 0;
+        }
+    }
+}
+
+div#show-container {
+    height: 485px;
+    display: flex;
+    gap: 20px;
+    margin-bottom: 100px;
+
+    div#show-img {
+        flex-basis: 317px;
+        /* border: 2px solid black; */
+
+        img {
+            aspect-ratio: 2/3;
+        }
+    }
+
+    div#show-info {
+        
+        flex: 1;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 15px;
+
+        h2 {
+            font-size: 2.5em;
+        }
+
+        a.baixar {
+            background-color: var(--Cor-principal);
+            color: white;
+            padding: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            width: 120px;
+            border-radius: 3px;
+            transition: background-color .5s;
+        }
+
+        a.baixar:hover {
+            background-color: var(--Cor-de-destaque);
+        }
+    }
+}
+
 /* Footer / Serviços */
 div#servicos {
     height: 90px;
@@ -615,8 +748,12 @@ div#footer-baixo > #redes-sociais a {
     color: black;
 }
 
+/************* Mensagens de erro  *********************/
 
-
-
-
-    
+.error {
+    background-color: rgb(214, 15, 15);
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+    font-weight: bold;
+}

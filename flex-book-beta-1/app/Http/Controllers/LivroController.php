@@ -39,7 +39,13 @@ class LivroController extends Controller
      */
     public function show(string $id)
     {
-        //
+        try {
+            $livro = Livro::findOrFail($id);
+            return view('livros.show', ['livro' => $livro]);
+
+        } catch (Exception $err) {
+            //throw $th;
+        }
     }
 
     /**
@@ -82,10 +88,11 @@ class LivroController extends Controller
          
 
             die; */
-            return view('livros.show_category', ['livros' => $livros]);
+            return view('livros.show_category', ['livros' => $livros, 'categoria' => $categoria]);
            
         } catch (Exception $err) {
-            back()->with('msg', "Erro: Categoria não encontrada " . $err->getMessage());
+            
+            return back()->with('msg', "Erro: Categoria não encontrada " . $err->getMessage());
         }
     }
 }

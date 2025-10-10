@@ -16,44 +16,45 @@
       </section> <!-- Fim do hero  -->
 
       <section id="categorias">
+        <x-alert />
         <h2>Livro por categoria</h2>
         <div id="categoria-container">          
           <div class="circulo-imagem">
               <a class="card-categoria" href="/livro/desenvolvimento pessoal">
                 <img src="img/1 1(2).png" alt="">
               </a>       
-              <span>Suspense e suspense</span>
+              <span>Desenvolvimento pessoal</span>
           </div>
           
           <div class="circulo-imagem">
-              <a class="card-categoria" href="/">
+              <a class="card-categoria" href="/livro/biografia">
                 <img src="img/1 1(3).png" alt="">
               </a>
-              <span>Midia Social</span>
+              <span>biografia</span>
            
           </div>
           
           <div class="circulo-imagem">
-              <a class="card-categoria" href="#">
+              <a class="card-categoria" href="/livro/tecnologia">
                 <img src="img/1 1(4).png" alt="">
               </a>
-              <span>Ficção Moderna</span>
+              <span>Tecnologia</span>
            
           </div>
           
           <div class="circulo-imagem">
-              <a class="card-categoria" href="#">
+              <a class="card-categoria" href="/livro/romance">
                 <img src="img/1 1.png" alt="">
               </a>
-              <span>Ficção e Fantasia</span>
+              <span>Romance</span>
             
           </div>
           
           <div class="circulo-imagem">
-            <a class="card-categoria" href="#">
+            <a class="card-categoria" href="/livro/educacao">
                 <img src="img/1.png" alt="">
             </a>
-            <span>História</span>
+            <span>Educacao</span>
           
           </div> 
         </div>
