@@ -1,6 +1,6 @@
-#Select de exemplo
+# Select de exemplo
 
-````
+```
 <label for="categoria">Categoria:</label>
 <select id="categoria" name="categoria" required>
   <option value="">-- Seleciona uma categoria --</option>
