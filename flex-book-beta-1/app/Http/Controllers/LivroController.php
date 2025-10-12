@@ -41,10 +41,11 @@ class LivroController extends Controller
     {
         try {
             $livro = Livro::findOrFail($id);
+            
             return view('livros.show', ['livro' => $livro]);
 
         } catch (Exception $err) {
-            //throw $th;
+            return back()->with('error', "Erro a carregar o livro");
         }
     }
 
@@ -92,7 +93,7 @@ class LivroController extends Controller
            
         } catch (Exception $err) {
             
-            return back()->with('msg', "Erro: Categoria não encontrada " . $err->getMessage());
+            return back()->with('error', "Erro: Categoria não encontrada " . $err->getMessage());
         }
     }
 }

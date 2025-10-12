@@ -15,6 +15,8 @@ class Livro extends Model
         'imagem',
     ];
 
+    protected $guarded = [];
+
 
     /**
      * Buscar livros por categoria

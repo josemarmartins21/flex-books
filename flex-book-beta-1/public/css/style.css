@@ -30,6 +30,7 @@
 body {
     font-family: var(--font);
     min-height: 100vh;
+    position: relative;
     /* line-height: 1.5em; */
 
 }
@@ -50,6 +51,7 @@ h2 {
     justify-content: space-between;
     padding: 3px 7px;
     font-size: 14px;
+    margin-bottom: 4px;
     
 }
 
@@ -80,13 +82,19 @@ h2 {
 /* Header */
 header {
     background-color: #ffff;
-    padding: 10px 0;
-    
+    padding: 0 0 10px 0;
+    box-shadow: -14px 2px 14px rgba(0, 0, 0, 0.097);
+    position: fixed;
+    z-index: 1000;
+    width: 100%;
+    top: 0;
 }
+    
+
 
 menu {
     width: 80%;
-    margin: auto;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
@@ -148,10 +156,10 @@ menu {
 
 /* Hero */
 section#hero {
-    background-image:url(https://i.pinimg.com/736x/2a/f1/53/2af1537188cc5f14dc53c7122c9721b7.jpg);
+    background-image:url(/img/hero.jpg);
     background-repeat: no-repeat;
     background-size: cover;
-    height: 70vh;
+    height: 83vh;
     display: flex;
     justify-content: center;
     gap: 60px;
@@ -164,18 +172,14 @@ section#hero {
 
 div#imagem-hero {
     flex-basis: 520px;
-    height: 544.094px;
+    height: 540.094px;
     background:  url(/img/profile_img-removebg.png) no-repeat left bottom;
     background-size: cover;
     text-align: left;
     display: flex;
     align-items: flex-end;
     justify-content: flex-end;
-}
-
-section#hero #autor {
-    width: 520px;
-
+    align-self: flex-end;
 }
 
 section#hero #livro {
@@ -240,17 +244,10 @@ section#categorias h2 {
 .card-categoria {
     background-color: rgb(219, 201, 178);
     display: block;
-    border-radius: 50%;
+    border-radius: 360px;
     text-align: center;
     overflow: hidden;
     margin-bottom: 15px;
-
-}
-
-.card-categoria > img {
-    object-fit: cover;
-    width: 120px;
-    object-position: top;
 
 }
 
@@ -517,6 +514,17 @@ section#categoria {
         a.categoria-livro:hover {
             background-color: rgba(0, 0, 0, 0.158);
         }
+
+        img {
+            width: 410px;
+            margin: auto;
+            display: block;
+        }
+
+        h2 {
+            width: 100%;
+            text-align: center;
+        }
     }
 }
 
@@ -570,21 +578,36 @@ div#show-container {
             font-size: 2.5em;
         }
 
-        a.baixar {
-            background-color: var(--Cor-principal);
-            color: white;
-            padding: 6px;
-            text-decoration: none;
-            font-weight: bold;
-            text-align: center;
-            width: 120px;
-            border-radius: 3px;
-            transition: background-color .5s;
+        div#downlod-read {
+            width: 220px;
+            padding: 5px;
+            
+                a.baixar, a.ler {
+                    display: inline-block;
+                    background-color: var(--Cor-principal);
+                    color: white;
+                    padding: 6px;
+                    text-decoration: none;
+                    font-weight: bold;
+                    text-align: center;
+                    width: 100px;
+                    border-radius: 3px;
+                    transition: background-color .5s;
+                }
+
+                a.ler {
+                    margin-left: 5px;
+                    background-color: var(--cor-tercearia);
+                }
+                a.ler:hover {
+                    margin-left: 5px;
+                    background-color: var(--Cor-principal);
+                }
+                a.baixar:hover {
+                    background-color: var(--cor-tercearia);
+                }
         }
 
-        a.baixar:hover {
-            background-color: var(--Cor-de-destaque);
-        }
     }
 }
 
@@ -617,7 +640,7 @@ div#links {
     display: flex;
     padding-left: 180px;
     padding-right: 30px;
-    flex-grow: 3;
+    flex-grow: 4;
     height: 190px;
     gap: 20px;
     align-items: flex-start;
@@ -662,9 +685,9 @@ div#footer-baixo {
 
 div#footer-baixo > #copyright {
     border-right: 1px solid rgba(0, 0, 0, 0.185);
-    flex-basis: 350px;
     height: 110px;
     position: relative;
+    flex-grow: 3;
 }
 
 #img-copy {
@@ -679,16 +702,17 @@ div#footer-baixo > #copyright img {
 } 
 
 div#footer-baixo > #metodos-de-pagamento {
-    flex-grow: 5;
+    flex-grow: 4;
     height: 110px;
 }
 
-footer p {
-    text-align: center;
-    width: 305px;
+footer p:last-child {
+    text-align: right;
+    width: 330px;
     height: 10%;
     margin: auto;
     font-size: 12px;
+
     
     
 }
@@ -698,7 +722,7 @@ footer p {
 
 div#footer-baixo > #redes-sociais {
     border-right: 1px solid rgba(0, 0, 0, 0.185);
-    flex-grow: 5;
+    flex-grow: 4;
     height: 110px;
 
     display: flex;
@@ -713,6 +737,7 @@ div#footer-baixo > #redes-sociais {
     font-size: .9em;
     width: 106.531px;
     text-align: center;
+    
 }
 #redes-sociais div#redes {
     font-size: .9em;
@@ -736,6 +761,7 @@ div#footer-baixo > #redes-sociais a {
     align-items: center;
     justify-content: center;
     gap: 15px;
+    flex-grow: 4;
 }
 
 #metodos-de-pagamento p {
@@ -757,3 +783,62 @@ div#footer-baixo > #redes-sociais a {
     text-align: center;
     font-weight: bold;
 }
+
+/***** CREATE *********/
+   .form-container{
+        padding: 10px 0 20px 0; 
+        box-shadow: 1px 0px 14px rgba(0, 0, 0, 0.097);
+        max-width: 420px; 
+        margin: auto;
+
+          h2 {
+             text-align: center; 
+             color: var(--Cor-principal);
+          }
+
+          form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+             
+
+              input:focus-within, select:focus-within,  textarea:focus-within {
+                outline-color: rgba(0, 0, 0, 0.285);
+              }
+
+              button {
+                padding: 10px; 
+                background-color: var(--Cor-principal); 
+                font-weight: bold;
+                color: white;    
+                border: none; 
+                border-radius: 8px; cursor: pointer;
+                font-size: 16px; 
+                transition: background-color .7s;
+            }
+
+            button:hover {
+                background-color: var(--cor-tercearia);
+    
+            }
+
+            .form-control {
+                margin: auto;
+                display: flex;
+                flex-direction: column;
+                gap: 7px;
+                width: 80%;
+
+                 input, select, textarea  {
+                   padding: 10px; 
+                   border: 1px solid rgba(0, 0, 0, 0.353); 
+                   border-radius: 8px;
+                }
+                label {
+                  font-weight: bold;
+                }
+            }
+
+
+          }
+      } 

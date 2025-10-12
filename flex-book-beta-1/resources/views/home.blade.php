@@ -1,13 +1,15 @@
 @extends('layouts.main')
-@section('titulo', 'Flex Books')
+@section('title', 'Flex Books')
 
 @section('conteudo')
     <section id="hero">
         <div id="conteudo">
+          
           <p>Livro de best-sellers internacionalmente</p>
           <h1>Plano de 2 Semanas para saltar Sua cura </h1>
           <span> Confira o  novo livro do {{ $livro_destacado[0]->autor }} para descobrir como <p>se manter saudável e apoior o corpo.</p></span>
           <a href="#">Conheça nossos best-sellers <img src="/img/Frame.png" width="12px" alt=""></a>
+
         </div>
 
         <div id="imagem-hero">

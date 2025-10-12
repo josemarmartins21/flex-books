@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('titulo', 'Flex Books')
+@section('title', ucfirst($livro->titulo))
 
 @section('conteudo')
 <section id="show">
@@ -11,8 +11,11 @@
         <div id="show-info">
             <h2>Talking About Sex in <br> Psychotherapy</h2>
             <p>Publicado por: <strong>Josimar Martins</strong></p>
-            <span id="data-publicacao"><strong>Data de publicação: 2025-03-13</strong></span>
-            <a href="#" class="baixar">Baixar</a>
+            <span id="data-publicacao"><strong>Data de publicação: {{ $livro->created_at?->format("d/m/Y, h:i") }}</strong></span>
+            <div id="downlod-read">
+                <a href="#" class="baixar">Baixar</a>
+                <a href="/02 - Instalacao do Servidor MySQL.pdf" class="ler">Ler</a>
+            </div>
         </div>
 
     </div>

@@ -1,74 +1,26 @@
 @extends('layouts.main')
-@section('titulo', 'Flex Books')
+@section('title', ucwords($categoria))
 
 @section('conteudo')
     <section id="categoria">
+        <x-alert />
         <h2>{{ ucwords($categoria) }}</h2>
 
         <div class="categoria-container">
-            <a class="categoria-livro" href="/livros/{{ $livros[0]->id??'' }}">
+        @if (count($livros) > 0)
+            @foreach ($livros as $livro)
+            <a class="categoria-livro" href="/livros/{{ $livro?->id }}">
                 <div class="img-categoria">
                     <img src="https://www.apa.org/pubs/books/images/3844102-475.gif" alt="">
                 </div>
 
-                <h3>Talking About Sex in Psychotherapy</h3>
+                <h3>{{ $livro->titulo }}</h3>
             </a>
-            <a class="categoria-livro" href="#">
-                <div class="img-categoria">
-                    <img src="https://www.apa.org/images/3842665-150_tcm7-339676.gif" alt="">
-                </div>
-
-                <h3>Talking About Sex in Psychotherapy</h3>
-            </a>
-            <a class="categoria-livro" href="#">
-                <div class="img-categoria">
-                    <img src="https://www.apa.org/images/3844744-150_tcm7-337339.gif" alt="">
-                </div>
-
-                <h3>Talking About Sex in Psychotherapy</h3>
-            </a>
-            <a class="categoria-livro" href="#">
-                <div class="img-categoria">
-                    <img src="https://www.apa.org/pubs/books/images/3843310-475.gif" alt="">
-                </div>
-
-                <h3>Talking About Sex in Psychotherapy</h3>
-            </a>
-            <a class="categoria-livro" href="#">
-                <div class="img-categoria">
-                    <img src="https://www.apa.org/pubs/books/images/3843310-475.gif" alt="">
-                </div>
-
-                <h3>Talking About Sex in Psychotherapy</h3>
-            </a>
-            <a class="categoria-livro" href="#">
-                <div class="img-categoria">
-                    <img src="https://www.apa.org/pubs/books/images/3843310-475.gif" alt="">
-                </div>
-
-                <h3>Talking About Sex in Psychotherapy</h3>
-            </a>
-            <a class="categoria-livro" href="#">
-                <div class="img-categoria">
-                    <img src="https://www.apa.org/pubs/books/images/3843310-475.gif" alt="">
-                </div>
-
-                <h3>Talking About Sex in Psychotherapy</h3>
-            </a>
-            <a class="categoria-livro" href="#">
-                <div class="img-categoria">
-                    <img src="https://www.apa.org/pubs/books/images/3843310-475.gif" alt="">
-                </div>
-
-                <h3>Talking About Sex in Psychotherapy</h3>
-            </a>
-            <a class="categoria-livro" href="/livros/{id}">
-                <div class="img-categoria">
-                    <img src="https://www.apa.org/pubs/books/images/3843310-475.gif" alt="">
-                </div>
-
-                <h3>Talking About Sex in Psychotherapy</h3>
-            </a>
+            @endforeach
+            @else
+                <img src="/img/void.png" alt="Nada encontrado">
+                <h2>Ainda sem livros de {{ $categoria }}</h2>
+            @endif
         </div>
     </section>
 @endsection

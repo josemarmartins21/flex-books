@@ -5,24 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@yield('title')</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="shortcut icon" href="/img/LOGO.png" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-  <div class="publicidade">
-        <p id="ofertas"><a href="#">Cupons e ofertas</a><a href="#"></a></p>
-
-        <p id="desconto">70% de desconto em toda a loja e frete gratis - tempo limitado</p>
-
-
-        <p id="lista">
-          <ul>
-            <li><a href="#">Lista de desejos</a> |</li>
-            <li><a href="#">sobre nos</a> |</li>
-            <li><a href="#">Ajuda</a></li>
-          </ul>
-      </p>
-  </div> <!-- Fim da publicdade -->                       
   <header>
+    <div class="publicidade">
+          <p id="ofertas"><a href="#">Cupons e ofertas</a><a href="#"></a></p>
+  
+          <p id="desconto">70% de desconto em toda a loja e frete gratis - tempo limitado</p>
+  
+  
+          <p id="lista">
+            <ul>
+              <li><a href="#">Lista de desejos</a> |</li>
+              <li><a href="#">sobre nos</a> |</li>
+              <li><a href="#">Ajuda</a></li>
+            </ul>
+        </p>
+    </div> <!-- Fim da publicdade -->                       
     <menu>
       <div id="logotipo-do-site">
         <a href="{{ route('home') }}">
@@ -38,7 +39,7 @@
       </div>
 
       <div id="uteis">
-        <a href="#"><i class="fa-solid fa-cart-shopping"></i>  Carrinho</a>
+        <a href="{{ route('livros.create') }}"><i class="fa-solid fa-upload"></i> Upload</a>
         <a href="#"><i class="fa-solid fa-user"></i>  Login</a>
         {{-- <a href="#"> <img src="./img/User.png" alt="">Login/registro</a>
         <a href="#"> <img src="./img/carrinho.png" alt="">carrinho</a> --}}
@@ -142,7 +143,7 @@
     </div>
     
     <p>
-      Copyright © 2025, Cesaltino Felix
+      Copyright © 2025, Flex Books 
     </p>
   </footer>
   </body>
