@@ -15,3 +15,5 @@ Route::get('/livro/{categoria}', [LivroController::class, 'showCategory'])->name
 Route::get('/livros/{id}', [LivroController::class, 'show'])->name('livros.show');
 
 Route::get('/livros/create', [LivroController::class, 'create'])->name('livros.create');
+
+Route::post('/livros', [LivroController::class, 'store'])->name('livros.store');

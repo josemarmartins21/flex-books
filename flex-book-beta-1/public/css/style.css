@@ -412,6 +412,8 @@ div.card-oferta {
     width: 180px;
 }
 
+
+
 /* Livros mais vendidos*/
 section#mais-vendidos > h2, section#mais-vendidos {
     max-width: 1000px;
@@ -466,6 +468,17 @@ div#mais-vendidos-lista {
 
 #livros-mais-vendidos .recem-chegados-card .img-mais-vendido img {
     width: 100%;
+}
+
+#ver-mais > a {
+    display: inline-block;
+    background-color: black;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    width: 70%;
 }
 
 /* Categoria */
@@ -777,19 +790,22 @@ div#footer-baixo > #redes-sociais a {
 /************* Mensagens de erro  *********************/
 
 .error {
-    background-color: rgb(214, 15, 15);
-    color: white;
+    background-color: black;
+    color: red;
     padding: 10px 0;
     text-align: center;
     font-weight: bold;
+    border-radius: 8px;
 }
 
 /***** CREATE *********/
+
    .form-container{
         padding: 10px 0 20px 0; 
-        box-shadow: 1px 0px 14px rgba(0, 0, 0, 0.097);
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.336);
         max-width: 420px; 
         margin: auto;
+        margin-top: 98px;
 
           h2 {
              text-align: center; 

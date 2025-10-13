@@ -2,23 +2,23 @@
 @section('title', 'Publicar um livro')
 
 @section('conteudo')
-    <section id="create">
+<section id="create">
  <div class="form-container">
     <h2>Cadastrar Livro</h2>
-    <form action="" method="post" enctype="multipart/form-data">
+    <form action="{{ route('livros.store') }}" method="post" enctype="multipart/form-data">
         @csrf
 
         <div class="form-control">
             <label for="livro">Livro</label>
-            <input type="file" name="livro" id="livro" required accept=".pdf">
+            <input type="file" name="livro" id="livro"  accept=".pdf">
         </div>
         <div class="form-control">
             <label for="titulo">Titulo</label>
-            <input type=" text" placeholder="Titulo" name="titulo" id="titulo" maxlength="50">
+            <input type=" text" placeholder="Titulo" name="titulo" id="titulo" maxlength="50" value="{{ old('titulo') }}">
         </div>
         <div class="form-control">
             <label for="categoria">Categoria</label>
-            <select id="categoria" name="categoria" required>
+            <select id="categoria" name="categoria" >
             <option value="" selected>Seleciona uma categoria </option>
             <option value="romance">Romance</option>
             <option value="fantasia">Fantasia</option>
@@ -31,25 +31,26 @@
         </div>
         <div class="form-control">
             <label for="descricao">Descrição</label>
-            <textarea name="descricao" id="descricao" cols="40" rows="10">
-
+            <textarea name="descricao" id="descricao" cols="40" rows="10" >
+                {{ old('descricao') }}
             </textarea>
         </div>
         <div class="form-control">
             <label for="autor">Autor</label>
-            <input type="text" name="autor" id="autor" placeholder="Nome do autor">
+            <input type="text" name="autor" id="autor" placeholder="Nome do autor" value="{{ old('autor') }}">
         </div> 
         <div class="form-control">
             <label for="data_lancamento">Data de lançamento</label>
-            <input type="date"  name="data_lancamento" id="data_lancamento">
+            <input type="date"  name="data_lancamento" id="data_lancamento" value="{{ old('data_lancamento') }}">
         </div>
         <div class="form-control">
             <label for="imagem">Capa do livro</label>
-            <input type="file" name="imagem" id="imagem">
+            <input type="file" name="imagem" id="imagem" value="{{ old('imagem') }}">
         </div>
         <div class="form-control">
             <button type="submit">Cadastrar</button>
         </div>
+        <x-alert />
     </form>
  </div>
 

@@ -4,7 +4,7 @@
 @section('conteudo')
     <section id="hero">
         <div id="conteudo">
-          
+
           <p>Livro de best-sellers internacionalmente</p>
           <h1>Plano de 2 Semanas para saltar Sua cura </h1>
           <span> Confira o  novo livro do {{ $livro_destacado[0]->autor }} para descobrir como <p>se manter saudável e apoior o corpo.</p></span>
@@ -216,7 +216,7 @@
         </ul>
 
         <div id="ver-mais">
-          <a href="#">Veja mais</a>
+          <a href="#" class="">Veja mais</a>
         </div>
     </div>
 

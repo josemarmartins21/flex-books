@@ -13,6 +13,9 @@ class Livro extends Model
         'categoria',
         'data_lancamento',
         'imagem',
+        'autor',
+        'descricao',
+        'livro'
     ];
 
     protected $guarded = [];
