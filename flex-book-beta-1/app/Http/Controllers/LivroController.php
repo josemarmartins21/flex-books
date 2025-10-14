@@ -15,7 +15,8 @@ class LivroController extends Controller
      */
     public function index()
     {
-        return view('livros.index');
+        $livros = Livro::orderByDesc('id')->paginate(5);
+        return view('livros.index', ['livros' => $livros]);
     }
 
     /**

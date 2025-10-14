@@ -10,7 +10,7 @@
 
         <div class="form-control">
             <label for="livro">Livro</label>
-            <input type="file" name="livro" id="livro"  accept=".pdf">
+            <input type="file" name="livro" id="livro"  accept=".pdf" value="{{ old('livro') }}">
         </div>
         <div class="form-control">
             <label for="titulo">Titulo</label>
@@ -19,7 +19,7 @@
         <div class="form-control">
             <label for="categoria">Categoria</label>
             <select id="categoria" name="categoria" >
-            <option value="" selected>Seleciona uma categoria </option>
+            <option value="" selected>Seleciona uma categoria</option>
             <option value="romance">Romance</option>
             <option value="fantasia">Fantasia</option>
             <option value="ficcao-cientifica">Ficção científica</option>

@@ -18,6 +18,10 @@ class Livro extends Model
         'livro'
     ];
 
+    protected $casts = [
+        'data_lancamento' => 'datetime'
+    ];
+
     protected $guarded = [];
 
 
