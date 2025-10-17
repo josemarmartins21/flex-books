@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,7 +18,7 @@
   
           <p id="lista">
             <ul>
-              <li><a href="#">Lista de desejos</a> |</li>
+              <li><a href="{{ route('livros.index') }}">Meus livros</a> |</li>
               <li><a href="#">sobre nos</a> |</li>
               <li><a href="#">Ajuda</a></li>
             </ul>
@@ -29,7 +29,7 @@
         <a href="{{ route('home') }}">
           <img src="/img/LOGO.png" alt="logotipo do site">
         </a>
-        <span><i class="fa-solid fa-border-all"></i> <strong>Categorias</strong></span>
+        <span><i class="fa-solid fa-border-all"></i> <a href="{{ route('livros.categorias') }}" class="categoria-link">Categorias</a></span>
       </div>
       
       <div id="pesquisa">

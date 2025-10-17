@@ -15,7 +15,7 @@ class LivroController extends Controller
      */
     public function index()
     {
-        $livros = Livro::orderByDesc('id')->paginate(5);
+        $livros = Livro::orderByDesc('id')->paginate(2);
         return view('livros.index', ['livros' => $livros]);
     }
 
@@ -34,33 +34,27 @@ class LivroController extends Controller
     {
         
         try {
-
             $request->validated();
             $dados = $request->all();
+            $nomeImage = $this->validarFicheiros($request, 'imagem');
+            $nomeLivro = $this->validarFicheiros($request, 'livro');
 
-            $nomeImage = $this->validarImagem($request, 'imagem');
-
-            
-            $nomeLivro = $this->validarPDF($request, 'livro');
-            
-            if (!$nomeImage) {
-                return back()->withInput()->with('file_error', 'Imagem invalida ou livro inválido');
+            if (!$nomeImage || !$nomeLivro) {
+                return back()->withInput()->with('error', 'Imagem invalida ou livro inválido');
             }
 
             Livro::create([
-                'titulo' => $dados['titulo'],
-                'categoria' => $dados['categoria'],
+                'titulo' => ucwords($dados['titulo']),
+                'categoria' => ucfirst($dados['categoria']),
                 'imagem' => $nomeImage,
-                'descricao' => $dados['descricao'],
-                'autor' => $dados['autor'],
+                'descricao' => ucfirst($dados['descricao']),
+                'autor' => ucwords($dados['autor']),
                 'data_lancamento' => $dados['data_lancamento'],
                 'livro' => $nomeLivro,
             ]);
-            
-
+        
         // Redireciona para pagina principal se tudo for bem sucedido
         return redirect()->route('home')->with('sucesso', 'Livro registrado com sucesso!');
-
     } catch (Exception $err) {
             // Redireciona para pagina anterior caso aconteça algum erro
             return back()->withInput();
@@ -72,10 +66,10 @@ class LivroController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Livro $livro)
     {
         try {
-            $livro = Livro::findOrFail($id);
+            $livro = Livro::findOrFail($livro->id);
             
             return view('livros.show', ['livro' => $livro]);
 
@@ -87,17 +81,37 @@ class LivroController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Livro $livro)
     {
-        //
+        // Retorna a view de edição com os dados actual da Model
+        return view('livros.edit', ['livro' => $livro]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(LivroRequest $request, Livro $livro)
     {
-        //
+        try {
+            $request->validated(); // valida os dados
+            // Retorna nome normalizado pra serem salvos na DB
+            $imagem = $this->validarFicheiros($request, 'imagem');
+            $nomeDoLivro = $this->validarFicheiros($request, 'livro');
+
+            $livro->update([
+                'titulo' => ucwords($request->titulo),
+                'categoria' => ucfirst($request->categoria),
+                'imagem' => $imagem,
+                'descricao' => ucfirst($request->descricao),
+                'autor' => ucwords($request->autor),
+                'data_lancamento' => $request->data_lancamento,
+                'livro' => $nomeDoLivro,
+            ]);
+
+            return redirect()->route("livros.show", ['livro' => $livro->id])->with('success', 'Livro atualizado com sucessso');
+        } catch (Exception $e) {
+            return back()->withInput()->with('error', $e->getMessage());
+        }
     }
 
     /**
@@ -108,7 +122,7 @@ class LivroController extends Controller
         //
     }
 
-    public function categoria()
+    public function categorias()
     {
         return view('livros.categorias');
     }
@@ -118,47 +132,29 @@ class LivroController extends Controller
     {
         try {
 
-            $livros = Livro::buscarCategoria($categoria);
-           /*  print_r($livros);
-
-         
-
-            die; */
-            return view('livros.show_category', ['livros' => $livros, 'categoria' => $categoria]);
+            $livros = Livro::select('id','titulo', 'imagem')->where('categoria', 'like', '%' . $categoria . '%')->orderByDesc('id')->paginate(8);
            
+            return view('livros.show_category', ['livros' => $livros, 'categoria' => $categoria]);
         } catch (Exception $err) {
-            
             return back()->with('error', "Erro: Categoria não encontrada " . $err->getMessage());
         }
     }
 
-    public function validarImagem(LivroRequest $request, string $imagem): string | bool
+    // Validar o ficheiro e retorna nome unico a ser salvo na DB
+    public function validarFicheiros(LivroRequest $request, string $arquivo): string | bool
     {
-        // Valida a imagem e retorna nome unico a ser salvo na DB
-        if ($request->hasFile($imagem) && $request->file($imagem)->isValid()) {
-            $extension = $request->file($imagem)->extension();
+        if ($request->hasFile($arquivo) && $request->file($arquivo)->isValid()) {
+            $extension = $request->file($arquivo)->extension();
+            $nomeArquivo = md5($request->file($arquivo)->getClientOriginalName() . strtotime('now')) . "." . $extension;
 
-            $nomeImagem = md5($request->file($imagem)->getClientOriginalName() . strtotime('now')) . "." . $extension;
-            
-            $request->file($imagem)->move(public_path('/uploads'), $nomeImagem);
+            if ($arquivo == 'imagem') {
+                $request->file($arquivo)->move(public_path('/uploads'), $nomeArquivo);
+                return $nomeArquivo;
 
-            return $nomeImagem;
-        }
-
-        return false;
-    }
-
-    // Valida o livro e retorna nome unico a ser salvo na DB
-    public function validarPDF(LivroRequest $request, string $livro): string|bool
-    {
-        if ($request->hasFile($livro) && $request->file($livro)->isValid()) {
-            $extension = $request->file($livro)->extension();
-
-            $nomeLivro = md5($request->file($livro)->getClientOriginalName() . strtotime('now')) . "." . $extension;
-
-            $request->file($livro)->move(public_path('/uploads/livros'), $nomeLivro);
-
-            return $nomeLivro;
+            } else {
+                $request->file($arquivo)->move(public_path('/uploads/livros'), $nomeArquivo);
+                return $nomeArquivo;
+            }
         }
 
         return false;

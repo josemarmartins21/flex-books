@@ -7,20 +7,22 @@
         <h2>{{ ucwords($categoria) }}</h2>
 
         <div class="categoria-container">
-        @if (count($livros) > 0)
-            @foreach ($livros as $livro)
-            <a class="categoria-livro" href="/livros/{{ $livro?->id }}">
+            @forelse ($livros as $livro)
+            <a class="categoria-livro" href="{{ route('livros.show', ['livro' => $livro->id]) }}">
                 <div class="img-categoria">
-                    <img src="https://www.apa.org/pubs/books/images/3844102-475.gif" alt="">
+                    <img src="/uploads/{{ $livro->imagem }}" alt="">
                 </div>
 
                 <h3>{{ $livro->titulo }}</h3>
-            </a>
-            @endforeach
-            @else
+            </a> 
+            @empty
                 <img src="/img/void.png" alt="Nada encontrado">
                 <h2>Ainda sem livros de {{ $categoria }}</h2>
-            @endif
+                
+            @endforelse 
+            <div class="pagination">
+                {{ $livros->links() }}
+            </div>
         </div>
     </section>
 @endsection

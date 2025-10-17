@@ -27,8 +27,8 @@
                         <td>{{ $livro->autor }}</td>
                         <td>{{ $livro->data_lancamento->format('d/m/Y') }}</td>
                         <td>
-                            <a href="#">Editar</a>
-                            <a href="#">Apagar</a>
+                            <a href="{{ route('livros.edit', ['livro' => $livro->id]) }}" class="update"><i class="fa-solid fa-pen-to-square"></i></a>
+                            <a href="#" class="delete"><i class="fa-solid fa-trash"></i></a>
                         </td>
                     </tr>
                     @empty
@@ -42,6 +42,5 @@
                 {{ $livros->links() }}
             </div>
         </div>  
-
     </section>
 @endsection

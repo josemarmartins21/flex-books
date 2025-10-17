@@ -1,6 +1,9 @@
 @extends('layouts.main')
-@section('titulo', 'Flex Books')
+@section('title', 'Flex Books - Categorias')
 
 @section('conteudo')
-<h1>Categorias</h1>
+<section id="categorias-container">
+<h2>Categorias</h2>
+
+</section> 
 @endsection

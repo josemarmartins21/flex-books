@@ -1,7 +1,5 @@
-@if (@session('error'))
-    <script>
-        alert('Não foi possivel carrgar o livro.')
-    </script>
+@if (session('error'))
+   <p>{{ session('error') }}</p>
 @endif
 
 @if (@session('success'))

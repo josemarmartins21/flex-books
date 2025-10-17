@@ -4,12 +4,10 @@
 @section('conteudo')
     <section id="hero">
         <div id="conteudo">
-
           <p>Livro de best-sellers internacionalmente</p>
           <h1>Plano de 2 Semanas para saltar Sua cura </h1>
-          <span> Confira o  novo livro do {{ $livro_destacado[0]->autor }} para descobrir como <p>se manter saudável e apoior o corpo.</p></span>
+          <span> Confira o novo livro do {{ $livro_destacado[0]->autor??'Josimar Martins' }}</p></span>
           <a href="#">Conheça nossos best-sellers <img src="/img/Frame.png" width="12px" alt=""></a>
-
         </div>
 
         <div id="imagem-hero">
@@ -19,17 +17,17 @@
 
       <section id="categorias">
         <x-alert />
-        <h2>Livro por categoria</h2>
+        <h2>Categorias em destaque</h2>
         <div id="categoria-container">          
           <div class="circulo-imagem">
-              <a class="card-categoria" href="/livro/desenvolvimento pessoal">
+              <a class="card-categoria" href="/livros-show-category/desenvolvimento pessoal">
                 <img src="img/1 1(2).png" alt="">
               </a>       
               <span>Desenvolvimento pessoal</span>
           </div>
           
           <div class="circulo-imagem">
-              <a class="card-categoria" href="/livro/biografia">
+              <a class="card-categoria" href="/livros-show-category/biografia">
                 <img src="img/1 1(3).png" alt="">
               </a>
               <span>biografia</span>
@@ -37,27 +35,24 @@
           </div>
           
           <div class="circulo-imagem">
-              <a class="card-categoria" href="/livro/tecnologia">
+              <a class="card-categoria" href="/livros-show-category/tecnologia">
                 <img src="img/1 1(4).png" alt="">
               </a>
               <span>Tecnologia</span>
-           
           </div>
           
           <div class="circulo-imagem">
-              <a class="card-categoria" href="/livro/romance">
+              <a class="card-categoria" href="/livros-show-category/romance">
                 <img src="img/1 1.png" alt="">
               </a>
               <span>Romance</span>
-            
           </div>
           
           <div class="circulo-imagem">
-            <a class="card-categoria" href="/livro/educacao">
+            <a class="card-categoria" href="/livros-show-category/educacao">
                 <img src="img/1.png" alt="">
             </a>
             <span>Educacao</span>
-          
           </div> 
         </div>
       </section> <!-- Fim da cateogria -->
@@ -77,65 +72,30 @@
       </section> <!-- Fim da secção do que está em alta -->
 
 <section id="recem-chegados">
-    <h2>Recem publicados</h2>
+    <h2>Recem publicado</h2>
     <div id="recem-chegados-container">
-        <div class="recem-chegados-card">
-            <div class="img-recem-chegado">
-              <img src="./img/1 1(2).png" alt="">
-            </div>
+      @forelse ($livros_recente as $novo_livro)
+      <a href="{{ route('livros.show', ['livro' => $novo_livro->id]) }}" class="recem-chegados-card">
+          <div class="img-recem-chegado">
+            <img src="/uploads/{{ $novo_livro->imagem }}" alt="{{ $novo_livro->titulo }}">
+          </div>
 
-            <div class="recem-info">
-              <span>Por Sabela Hupter</span>
-              <h3>A História do sucesso</h3>
-              <span>2020-05-07</span>
-            </div>
-         </div>
-        <div class="recem-chegados-card">
-            <div class="img-recem-chegado">
-              <img src="./img/1 1(3).png" alt="">
-            </div>
+          <div class="recem-info">
+            <span>Por {{ $novo_livro->autor }}</span>
+            <h3>{{ $novo_livro->titulo }}</h3>
+            <span>{{ $novo_livro->categoria }}</span>
+          </div>
+       </a>
+          
+      @empty
+      <h3>Sem livro disponivel</h3>
+          
+      @endforelse
+     
 
-            <div class="recem-info">
-              <span>Por Sabela Hupter</span>
-              <h3>A História do sucesso</h3>
-              <span>KZ 170,00 </span>
-            </div>
-         </div>
-        <div class="recem-chegados-card">
-            <div class="img-recem-chegado">
-              <img src="./img/1 1.png" alt="">
-            </div>
-
-            <div class="recem-info">
-              <span>Por Sabela Hupter</span>
-              <h3>A História do sucesso</h3>
-              <span>KZ 170,00 </span>
-            </div>
-         </div>
-        <div class="recem-chegados-card">
-            <div class="img-recem-chegado">
-              <img src="./img/1 1(4).png" alt="">
-            </div>
-
-            <div class="recem-info">
-              <span>Por Sabela Hupter</span>
-              <h3>A História do sucesso</h3>
-              <span>KZ 170,00 </span>
-            </div>
-         </div>
-        <div class="recem-chegados-card">
-            <div class="img-recem-chegado">
-              <img src="./img/1 1(3).png" alt="">
-            </div>
-
-            <div class="recem-info">
-              <span>Por Sabela Hupter</span>
-              <h3>A História do sucesso</h3>
-              <span>KZ 170,00 </span>
-            </div>
-         </div>
+        
     </div>
-</section> {{-- Fim da secção de descontos -}}
+</section> {{-- Fim da recem publiados -}}
 
 {{-- Este comentário aqui não dá para ver pelo devTools --}}
 <section id="ofertas-do-dia">

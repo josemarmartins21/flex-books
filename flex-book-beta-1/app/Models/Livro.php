@@ -15,7 +15,7 @@ class Livro extends Model
         'imagem',
         'autor',
         'descricao',
-        'livro'
+        'livro',
     ];
 
     protected $casts = [
@@ -23,18 +23,6 @@ class Livro extends Model
     ];
 
     protected $guarded = [];
-
-
-    /**
-     * Buscar livros por categoria
-     * 
-     * @author Josimar Matins
-     * @param string $categoria
-     * @return void
-     */
-    public static function buscarCategoria(string $categoria) {
-        return DB::select("SELECT id, titulo, imagem FROM livros WHERE categoria = ?", [$categoria]);
-    }
 
     // Buscar o livro que está em destaque
     public static function buscarDestacado() {

@@ -35,8 +35,11 @@ body {
 
 }
 
-p {
+
+
+p  {
     line-height: 1.5em;
+
 }
 
 h2 {
@@ -116,6 +119,11 @@ menu {
 #logotipo-do-site img {
     width: 100px;
     cursor: pointer;
+}
+
+a.categoria-link {
+    text-decoration: none;
+    color: black;
 }
 
 
@@ -210,7 +218,9 @@ div#conteudo  h1 {
 }
 
 /* Categorias */
-
+#categoria {
+    margin-top: 200px;
+}
 section#categorias  {
     margin-bottom: 200px;
 }
@@ -310,13 +320,28 @@ div#hot-conteudo a {
     height: 350px;
     display: flex;
     align-items: flex-start;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 6px;
 
 }
 
 .recem-chegados-card {
-    padding: 12px 12px 12px 0;
-    flex-grow: 1;
+    padding: 12px 12px 12px 12px;
+    flex-grow: 0;
+    flex-basis: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    max-height: 360px;
+    text-decoration: none;
+    color: black;
+
+    img {
+        width: 100%;
+        aspect-ratio: 2/3;
+        object-fit: cover;
+    }
 
 }
 
@@ -485,8 +510,7 @@ div#mais-vendidos-lista {
 section#categoria {
     max-width: 69%;
     padding: 20px;
-    margin: auto;
-    margin-bottom: 100px;
+    margin: 100px auto;
    
     h2 {
         margin: 35px 0 35px 0;
@@ -506,8 +530,8 @@ section#categoria {
             padding: 10px;
             transition: background-color .5s;
             
-
-                div.img-categoria {
+            
+            div.img-categoria {
                     aspect-ratio: 2/3;
                     object-fit: cover;
                     
@@ -544,7 +568,7 @@ section#categoria {
 /**************************** SHOW ************************/
 section#show {
     max-width: 80%;
-    margin: 70px auto 100px auto;
+    margin: 150px auto 100px auto;
     
     
 
@@ -573,7 +597,7 @@ div#show-container {
         /* border: 2px solid black; */
 
         img {
-            aspect-ratio: 2/3;
+            aspect-ratio: 3/4;
         }
     }
 
@@ -790,8 +814,8 @@ div#footer-baixo > #redes-sociais a {
 /************* Mensagens de erro  *********************/
 
 .error {
-    background-color: black;
-    color: red;
+    background-color: red;
+    color: white;
     padding: 10px 0;
     text-align: center;
     font-weight: bold;
@@ -926,4 +950,18 @@ tfoot th {
 
 }
 
+.update, .delete {
+    font-size: 20px;
+}
 
+.delete {
+    color: red;
+}
+
+.update {color: green;}
+
+/** Categorias */
+
+section#categorias-container {
+    margin-top: 120px;
+}
