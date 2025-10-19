@@ -117,9 +117,17 @@ class LivroController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Livro $livro)
     {
-        //
+        try {
+            // Excluir um livro do banco de dados
+            $livro->delete();
+
+            return redirect()->route('livros.index')->with('success', 'Livro excluido com sucessso');
+        } catch (Exception $err) {
+            // Caso algum erro ocorra retorna uma pagina atrás com uma msg de erro
+            return back()->with('error', 'Livro não excluido');
+        }
     }
 
     public function categorias()
@@ -158,5 +166,11 @@ class LivroController extends Controller
         }
 
         return false;
+    }
+
+    public function contarDonwload(Request $request)
+    {
+        echo $request('id');
+        die;
     }
 }

@@ -3,7 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LivroController;
-
+// Retorna apenas a view sobre
+Route::get('/sobre', function() {
+    return view('sobre');
+})->name('sobre');
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/livros', [LivroController::class, 'index'])->name('livros.index');
 Route::get('/categorias', [LivroController::class, 'categorias'])->name('livros.categorias');
@@ -14,3 +17,5 @@ Route::get('/livros/create', [LivroController::class, 'create'])->name('livros.c
 Route::post('/livros', [LivroController::class, 'store'])->name('livros.store');
 Route::get('livro-edit/{livro}', [LivroController::class, 'edit'])->name('livros.edit');
 Route::put('/livro-update/{livro}', [LivroController::class, 'update'])->name('livros.update');
+Route::delete('/livro-destroy/{livro}', [LivroController::class, 'destroy'])->name('livros.destroy');
+Route::get('/uploads/livros/{id}', [LivroController::class, 'contarDownload'])->name('livros.contarDonwload');

@@ -26,7 +26,7 @@ class LivroRequest extends FormRequest
             'categoria' => 'required_if:categoria,!=,null',
             'autor' => 'required|string',
             'descricao' => 'required|min:3',
-            'imagem' => 'required_if:imagem,!=,null|image|max:2048|mimes:png,jpg,jpeg',
+            'imagem' => 'nullable|image|max:2048|mimes:png,jpg,jpeg',
             'data_lancamento' => 'required_if:data_lancamento,!=,null|date',
             'livro' => 'required_if:livro,!=,null|mimes:pdf'
             

@@ -26,9 +26,14 @@
                         <td>{{ $livro->categoria }}</td>
                         <td>{{ $livro->autor }}</td>
                         <td>{{ $livro->data_lancamento->format('d/m/Y') }}</td>
-                        <td>
-                            <a href="{{ route('livros.edit', ['livro' => $livro->id]) }}" class="update"><i class="fa-solid fa-pen-to-square"></i></a>
-                            <a href="#" class="delete"><i class="fa-solid fa-trash"></i></a>
+                        <td class="acoes">
+                            <a href="{{ route('livros.edit', ['livro' => $livro->id]) }}" class="update"><i class="fa-solid fa-pen-to-square"></i>Editar</a>
+                            
+                            <form action="{{ route('livros.destroy', ['livro' => $livro->id]) }}" method="post" onclick="return confirm('Tem a certeza que deseja excluir o livro: {{ $livro->titulo }}')">
+                                @csrf
+                                @method("DELETE")
+                                <button type="submit" class="apagar">Apagar</button>
+                            </form>
                         </td>
                     </tr>
                     @empty

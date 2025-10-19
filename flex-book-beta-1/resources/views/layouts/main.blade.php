@@ -19,7 +19,7 @@
           <p id="lista">
             <ul>
               <li><a href="{{ route('livros.index') }}">Meus livros</a> |</li>
-              <li><a href="#">sobre nos</a> |</li>
+              <li><a href="{{ route('sobre') }}">sobre nos</a> |</li>
               <li><a href="#">Ajuda</a></li>
             </ul>
         </p>
