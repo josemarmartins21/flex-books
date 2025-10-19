@@ -28,7 +28,7 @@ class LivroRequest extends FormRequest
             'descricao' => 'required|min:3',
             'imagem' => 'nullable|image|max:2048|mimes:png,jpg,jpeg',
             'data_lancamento' => 'required_if:data_lancamento,!=,null|date',
-            'livro' => 'required_if:livro,!=,null|mimes:pdf'
+            'livro' => 'required_if:livro,!=,null|mimes:pdf|max:2048'
             
         ];
     }

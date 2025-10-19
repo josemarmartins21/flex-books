@@ -39,7 +39,11 @@ class LivroController extends Controller
             $nomeImage = $this->validarFicheiros($request, 'imagem');
             $nomeLivro = $this->validarFicheiros($request, 'livro');
 
-            if (!$nomeImage || !$nomeLivro) {
+            if (!$nomeImage) {
+                $nomeImage= 'capa.jpg';
+            }
+
+            if (!$nomeLivro) {
                 return back()->withInput()->with('error', 'Imagem invalida ou livro inválido');
             }
 
@@ -168,9 +172,4 @@ class LivroController extends Controller
         return false;
     }
 
-    public function contarDonwload(Request $request)
-    {
-        echo $request('id');
-        die;
-    }
 }
