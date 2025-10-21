@@ -827,9 +827,9 @@ div#footer-baixo > #redes-sociais a {
 .success
 
 /***** CREATE *********/
-    section#create {
-        padding: 40px 0 50px 0;
-        background-color: rgba(0, 0, 0, 0.047);
+section#create {
+    padding: 40px 0 50px 0;
+    background-color: rgba(0, 0, 0, 0.047);
 
    .form-container {
         padding: 10px 5px 20px 5px; 
@@ -886,6 +886,7 @@ div#footer-baixo > #redes-sociais a {
                    border: 1px solid rgba(0, 0, 0, 0.353); 
                    border-radius: 8px;
                 }
+                
                 label {
                   font-weight: bold;
                 }
