@@ -27,12 +27,12 @@
                         <td>{{ $livro->autor }}</td>
                         <td>{{ $livro->data_lancamento->format('d/m/Y') }}</td>
                         <td class="acoes">
-                            <a href="{{ route('livros.edit', ['livro' => $livro->id]) }}" class="update"><i class="fa-solid fa-pen-to-square"></i>Editar</a>
+                            <a href="{{ route('livros.edit', ['livro' => $livro->id]) }}" class="update"><i class="fa-solid fa-pen-to-square"></i></a>
                             
-                            <form action="{{ route('livros.destroy', ['livro' => $livro->id]) }}" method="post" onclick="return confirm('Tem a certeza que deseja excluir o livro: {{ $livro->titulo }}')">
+                            <form action="{{ route('livros.destroy', ['livro' => $livro->id]) }}" method="post" id="delete-form-{{ $livro->id }}">
                                 @csrf
                                 @method("DELETE")
-                                <button type="submit" class="apagar">Apagar</button>
+                                <i class="fa-solid fa-trash-can"  onclick="confirmDelete({{ $livro->id }})"></i>
                             </form>
                         </td>
                     </tr>

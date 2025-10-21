@@ -3,7 +3,7 @@
 
 @section('conteudo')
 <section id="categorias-container">
-<h2>Categorias</h2>
+
 
 </section> 
 @endsection

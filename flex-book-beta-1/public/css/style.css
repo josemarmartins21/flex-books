@@ -31,6 +31,7 @@ body {
     font-family: var(--font);
     min-height: 100vh;
     position: relative;
+    background-color: rgba(0, 0, 0, 0.02);
     /* line-height: 1.5em; */
 
 }
@@ -84,7 +85,7 @@ h2 {
 
 /* Header */
 header {
-    background-color: #ffff;
+    background-color: #ffffff;
     padding: 0 0 10px 0;
     box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.336);
     position: fixed;
@@ -698,7 +699,7 @@ div#links ul li {
 
 div#formulario {
     flex-grow: 1;
-    height: 190px;
+    height: 200px;
     display: flex;
     flex-direction: column;
     justify-content: start;
@@ -710,6 +711,8 @@ div#inscrever-se p {
     font-size: 12px;
     color: #797171cc;
     margin-top: 10px;
+    height: 50px;
+    text-align: left;
 }
 
 div#footer-baixo {
@@ -814,13 +817,14 @@ div#footer-baixo > #redes-sociais a {
 /************* Mensagens de erro  *********************/
 
 .error {
-    background-color: red;
+    background-color: #da2626;
     color: white;
-    padding: 10px 0;
+    padding: 3.5px 0;
     text-align: center;
     font-weight: bold;
-    border-radius: 8px;
 }
+
+.success
 
 /***** CREATE *********/
     section#create {
@@ -958,24 +962,20 @@ tfoot th {
 
 }
 
-.update, .delete {
-    font-size: 20px;
-}
-
-.delete {
-    color: red;
+.update {
+    font-size: 18px;
 }
 
 .acoes {
     form {
         display: inline-block;
 
-        button {
+        i {
+            font-size: 18px;
             margin-left: 3px;
-            background-color: red;
             border: none;
             cursor: pointer;
-            color: white;
+            color: red;
             padding: 4px;
             border-radius: 8px;
 

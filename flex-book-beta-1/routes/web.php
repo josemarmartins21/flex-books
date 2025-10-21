@@ -3,6 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LivroController;
+use App\Http\Controllers\VisitanteController;
+
 // Retorna apenas a view sobre
 Route::get('/sobre', function() {
     return view('sobre');
@@ -19,3 +21,4 @@ Route::get('livro-edit/{livro}', [LivroController::class, 'edit'])->name('livros
 Route::put('/livro-update/{livro}', [LivroController::class, 'update'])->name('livros.update');
 Route::delete('/livro-destroy/{livro}', [LivroController::class, 'destroy'])->name('livros.destroy');
 Route::get('/uploads/livros/{id}', [LivroController::class, 'contarDownload'])->name('livros.contarDonwload');
+Route::post('/visitantes', [VisitanteController::class, 'store'])->name('visitante.store');

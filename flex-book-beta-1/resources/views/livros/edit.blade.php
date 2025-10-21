@@ -49,7 +49,7 @@
             <input type="file" name="imagem" id="imagem" value="{{ old('imagem', $livro->imagem) }}">
         </div>
         <div class="form-control">
-            <button type="submit">Cadastrar</button>
+            <button type="submit">Atualizar</button>
         </div>
     </form>
  </div>

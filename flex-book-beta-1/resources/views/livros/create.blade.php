@@ -4,13 +4,13 @@
 @section('conteudo')
 <section id="create">
  <div class="form-container">
-    <h2>Cadastrar Livro</h2>
+    <h2>Publique um Livro</h2>
     <form action="{{ route('livros.store') }}" method="post" enctype="multipart/form-data">
         @csrf
          <x-alert />
         <div class="form-control">
             <label for="livro">Livro</label>
-            <input type="file" name="livro" id="livro"  accept=".pdf" value="{{ old('livro') }}" required>
+            <input type="file" name="livro" id="livro"  accept=".pdf" value="{{ old('livro') }}">
         </div>
         <div class="form-control">
             <label for="titulo">Titulo</label>
@@ -18,7 +18,7 @@
         </div>
         <div class="form-control">
             <label for="categoria">Categoria</label>
-            <select id="input-categoria" name="categoria" required>
+            <select id="input-categoria" name="categoria">
             <option value="" selected>Seleciona uma categoria</option>
             <option value="romance">Romance</option>
             <option value="fantasia">Fantasia</option>

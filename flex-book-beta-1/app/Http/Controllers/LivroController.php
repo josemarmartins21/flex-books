@@ -39,18 +39,10 @@ class LivroController extends Controller
             $nomeImage = $this->validarFicheiros($request, 'imagem');
             $nomeLivro = $this->validarFicheiros($request, 'livro');
 
-            if (!$nomeImage) {
-                $nomeImage= 'capa.jpg';
-            }
-
-            if (!$nomeLivro) {
-                return back()->withInput()->with('error', 'Imagem invalida ou livro inválido');
-            }
-
             Livro::create([
                 'titulo' => ucwords($dados['titulo']),
                 'categoria' => ucfirst($dados['categoria']),
-                'imagem' => $nomeImage,
+                'imagem' => $nomeImage ? $nomeImage : 'capa.jpg',
                 'descricao' => ucfirst($dados['descricao']),
                 'autor' => ucwords($dados['autor']),
                 'data_lancamento' => $dados['data_lancamento'],
@@ -58,10 +50,10 @@ class LivroController extends Controller
             ]);
         
         // Redireciona para pagina principal se tudo for bem sucedido
-        return redirect()->route('home')->with('sucesso', 'Livro registrado com sucesso!');
+        return redirect()->route('home')->with('success', 'Livro registrado com sucesso!');
     } catch (Exception $err) {
             // Redireciona para pagina anterior caso aconteça algum erro
-            return back()->withInput();
+            return back()->withInput()->with('Falha ao publicar o livro, por favor tente novamente. Caso o erro persita consulte o web master');
     }
         
         
@@ -78,7 +70,7 @@ class LivroController extends Controller
             return view('livros.show', ['livro' => $livro]);
 
         } catch (Exception $err) {
-            return back()->with('error', "Erro a carregar o livro");
+            return back()->with('alert_error', "Erro a carregar o livro, por favor, Consulte o web master.");
         }
     }
 
@@ -98,6 +90,7 @@ class LivroController extends Controller
     {
         try {
             $request->validated(); // valida os dados
+
             // Retorna nome normalizado pra serem salvos na DB
             $imagem = $this->validarFicheiros($request, 'imagem');
             $nomeDoLivro = $this->validarFicheiros($request, 'livro');
@@ -105,7 +98,7 @@ class LivroController extends Controller
             $livro->update([
                 'titulo' => ucwords($request->titulo),
                 'categoria' => ucfirst($request->categoria),
-                'imagem' => $imagem,
+                'imagem' => $imagem ? $imagem : 'capa.jpg',
                 'descricao' => ucfirst($request->descricao),
                 'autor' => ucwords($request->autor),
                 'data_lancamento' => $request->data_lancamento,
@@ -114,7 +107,7 @@ class LivroController extends Controller
 
             return redirect()->route("livros.show", ['livro' => $livro->id])->with('success', 'Livro atualizado com sucessso');
         } catch (Exception $e) {
-            return back()->withInput()->with('error', $e->getMessage());
+            return back()->withInput()->with('error', 'Falha ao editar o livro, por favor consulte o web master.');
         }
     }
 
@@ -130,7 +123,7 @@ class LivroController extends Controller
             return redirect()->route('livros.index')->with('success', 'Livro excluido com sucessso');
         } catch (Exception $err) {
             // Caso algum erro ocorra retorna uma pagina atrás com uma msg de erro
-            return back()->with('error', 'Livro não excluido');
+            return back()->with('alert_error', 'Falha ao excluir o livro, por favor consulte o web master.');
         }
     }
 
@@ -142,18 +135,36 @@ class LivroController extends Controller
     // Mostrar categoria
     public function showCategory(string $categoria)
     {
+        /** Todoas a nossas categorias */
+        $categorias = [
+            'Romance',
+            'Fantasia',
+            'Ficção científica',
+            'Autoajuda',
+            'Biografia',
+            'Educacao',
+            'Tecnologia',
+        ];
+        /** Retorna a página anterior caso for enviada uma categoria não existente no sistema */
+        if (!in_array(ucfirst($categoria), $categorias)) return back()->with('alert_error', "Categoria $categoria não disponivel");
+
         try {
 
             $livros = Livro::select('id','titulo', 'imagem')->where('categoria', 'like', '%' . $categoria . '%')->orderByDesc('id')->paginate(8);
+
+           $dados = [
+            'livros' => $livros, 
+            'categoria' => $categoria,
+           ];
            
-            return view('livros.show_category', ['livros' => $livros, 'categoria' => $categoria]);
+            return view('livros.show_category', $dados);
         } catch (Exception $err) {
-            return back()->with('error', "Erro: Categoria não encontrada " . $err->getMessage());
+            return back()->with('alert_error', "Erro ao carregar a categoria, por favor, consulte o web master.");
         }
     }
 
     // Validar o ficheiro e retorna nome unico a ser salvo na DB
-    public function validarFicheiros(LivroRequest $request, string $arquivo): string | bool
+    private function validarFicheiros(LivroRequest $request, string $arquivo): string | bool
     {
         if ($request->hasFile($arquivo) && $request->file($arquivo)->isValid()) {
             $extension = $request->file($arquivo)->extension();

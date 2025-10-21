@@ -7,23 +7,42 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="shortcut icon" href="/img/LOGO.png" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-</head>
+ <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
+/*     window.confirmDelete = function (id) {
+      Swal.fire({
+      title: "Tem certeza que realmente pretende excluir o registro?",
+      text: "Essa ação não pode ser desfeita!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#d333",
+      cancelButtonColor: "#3085d6",
+      confirmButtonText: "Sim!",
+      cancelButtonText: "Cancelar"
+      }).then((result) => {
+          if (result.isConfirmed) {
+              document.getElementById('delete-form-' + id).submit()
+          }
+      });   
+  }  */ 
+
+  </script>
 <body>
   <header>
+    <x-alert />
     <div class="publicidade">
           <p id="ofertas"><a href="#">Cupons e ofertas</a><a href="#"></a></p>
   
           <p id="desconto">70% de desconto em toda a loja e frete gratis - tempo limitado</p>
   
-  
+          
           <p id="lista">
             <ul>
               <li><a href="{{ route('livros.index') }}">Meus livros</a> |</li>
-              <li><a href="{{ route('sobre') }}">sobre nos</a> |</li>
+              <li><a href="{{ route('sobre') }}">sobre nós</a> |</li>
               <li><a href="#">Ajuda</a></li>
             </ul>
-        </p>
-    </div> <!-- Fim da publicdade -->                       
+          </p>
+        </div> <!-- Fim da publicdade -->                       
     <menu>
       <div id="logotipo-do-site">
         <a href="{{ route('home') }}">
@@ -48,11 +67,10 @@
     </header> <!-- Fim do header -->
     <main>
         @yield('conteudo') {{-- Conteúdo principal das paginas do site --}}
-    </main>
-    <div id="servicos">
-
-    </div>
-   <footer>
+    </main> {{-- Fim do conteudo principal --}}
+    
+    <div id="servicos"></div>
+    <footer>
     <div id="footer-topo">
       <div id="links">
         <div class="footer-container">
@@ -102,9 +120,11 @@
         <h3> Receba as últimas ofertas e <br> Atualizações por e-mail</h3>
 
         <div id="inscrever-se">
-          <form action="" method="POST" id="newlester">
-            <input type="email" name="email" id="email" placeholder="Digite o email" required>
-            <button type="submit">Inscrever-se</button>
+          <form action="{{ route('visitante.store') }}" method="POST" id="newlester">
+            @csrf
+
+            <input type="text" name="email" id="email" placeholder="Digite o email" >
+            <button type="submit">Inscrever-se</button>            
           </form>
           <p>
              Ao se inscrever, você concorda com a Política de Privacidade
@@ -146,5 +166,6 @@
       Copyright © 2025, Flex Books 
     </p>
   </footer>
+  <script src="js/script.js"></script>
   </body>
 </html>

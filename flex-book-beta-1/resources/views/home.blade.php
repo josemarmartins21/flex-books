@@ -16,7 +16,6 @@
       </section> <!-- Fim do hero  -->
 
       <section id="categorias">
-        <x-alert />
         <h2>Categorias em destaque</h2>
         <div id="categoria-container">          
           <div class="circulo-imagem">
