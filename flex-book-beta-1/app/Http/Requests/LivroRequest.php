@@ -28,9 +28,17 @@ class LivroRequest extends FormRequest
             'descricao' => 'required|min:3',
             'imagem' => 'nullable|image|max:2048|mimes:png,jpg,jpeg',
             'data_lancamento' => 'required_if:data_lancamento,!=,null|date',
-            'livro' => 'required_if:livro,!=,null|mimes:pdf|max:2048'
+            'livro' => 'required_if:livro,!=,null|mimes:pdf|max:2048',
+            'autorizado' => 'required_if:autorizado,!=,null',
             
         ];
+    }
+
+    public function messages()
+    {
+        return [
+            'autorizado.required_if' => 'É obrigatorio confirmar se a publicação do livro foi autorizada pelo autor',
+        ];   
     }
 
 }

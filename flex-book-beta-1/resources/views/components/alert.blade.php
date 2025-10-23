@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
    
 @endif
 
-@if (@session('success'))
+@if (session('success'))
 <script>
         document.addEventListener('DOMContentLoaded', () => {
                 Swal.fire({

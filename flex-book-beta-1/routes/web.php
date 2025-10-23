@@ -20,5 +20,4 @@ Route::post('/livros', [LivroController::class, 'store'])->name('livros.store');
 Route::get('livro-edit/{livro}', [LivroController::class, 'edit'])->name('livros.edit');
 Route::put('/livro-update/{livro}', [LivroController::class, 'update'])->name('livros.update');
 Route::delete('/livro-destroy/{livro}', [LivroController::class, 'destroy'])->name('livros.destroy');
-Route::get('/uploads/livros/{id}', [LivroController::class, 'contarDownload'])->name('livros.contarDonwload');
 Route::post('/visitantes', [VisitanteController::class, 'store'])->name('visitante.store');

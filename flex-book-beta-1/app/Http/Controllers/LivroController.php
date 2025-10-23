@@ -2,20 +2,34 @@
 
 namespace App\Http\Controllers;
 
+use App\helpers\ValidarArquivo;
+use App\helpers\ValidarImagem;
+use App\helpers\ValidarPDF;
 use App\Http\Requests\LivroRequest;
 use App\Models\Livro;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
+use App\helpers\Validar;
 
 class LivroController extends Controller
 {
+
     /**
-     * Display a listing of the resource.
+     * Display a listing of the resource.       
      */
-    public function index()
+    public function index(Request $request)
     {
-        $livros = Livro::orderByDesc('id')->paginate(2);
+        $livros = Livro::orderByDesc('id')->paginate(5);
+        
+        $livros = Livro::when(
+            $request->filled('titulo'),
+            fn($query) => 
+            $query->whereLike('titulo', "%" . $request->titulo . "%")
+        )->orderByDesc('id')->paginate(5)->withQueryString();
+
+       
+
         return view('livros.index', ['livros' => $livros]);
     }
 
@@ -34,15 +48,16 @@ class LivroController extends Controller
     {
         
         try {
-            $request->validated();
+           // $request->validated();
             $dados = $request->all();
-            $nomeImage = $this->validarFicheiros($request, 'imagem');
-            $nomeLivro = $this->validarFicheiros($request, 'livro');
+            
+            $nomeImagem = Validar::validarArquivos(new ValidarImagem, $request);
+            $nomeLivro = Validar::validarArquivos(new ValidarPDF, $request);
 
-            Livro::create([
+            $livro = Livro::create([
                 'titulo' => ucwords($dados['titulo']),
                 'categoria' => ucfirst($dados['categoria']),
-                'imagem' => $nomeImage ? $nomeImage : 'capa.jpg',
+                'imagem' => $nomeImagem ? $nomeImagem : 'capa.jpg',
                 'descricao' => ucfirst($dados['descricao']),
                 'autor' => ucwords($dados['autor']),
                 'data_lancamento' => $dados['data_lancamento'],
@@ -50,10 +65,10 @@ class LivroController extends Controller
             ]);
         
         // Redireciona para pagina principal se tudo for bem sucedido
-        return redirect()->route('home')->with('success', 'Livro registrado com sucesso!');
+        return redirect()->route('livros.show', ['livro' => $livro->id]);
     } catch (Exception $err) {
             // Redireciona para pagina anterior caso aconteça algum erro
-            return back()->withInput()->with('Falha ao publicar o livro, por favor tente novamente. Caso o erro persita consulte o web master');
+            return back()->withInput()->with('alert_error',$err->getMessage());
     }
         
         
@@ -90,24 +105,23 @@ class LivroController extends Controller
     {
         try {
             $request->validated(); // valida os dados
-
             // Retorna nome normalizado pra serem salvos na DB
-            $imagem = $this->validarFicheiros($request, 'imagem');
-            $nomeDoLivro = $this->validarFicheiros($request, 'livro');
+            $nomeLivro = Validar::validarArquivos(new ValidarPDF, $request);
+            $nomeImagem = Validar::validarArquivos(new ValidarImagem, $request);
 
             $livro->update([
                 'titulo' => ucwords($request->titulo),
                 'categoria' => ucfirst($request->categoria),
-                'imagem' => $imagem ? $imagem : 'capa.jpg',
+                'imagem' => $nomeImagem ? $nomeImagem : 'capa.jpg',
                 'descricao' => ucfirst($request->descricao),
                 'autor' => ucwords($request->autor),
                 'data_lancamento' => $request->data_lancamento,
-                'livro' => $nomeDoLivro,
+                'livro' => $nomeLivro ? $nomeLivro : $livro->livro,
             ]);
 
-            return redirect()->route("livros.show", ['livro' => $livro->id])->with('success', 'Livro atualizado com sucessso');
+            return redirect()->route("livros.show", ['livro' => $livro->id]);
         } catch (Exception $e) {
-            return back()->withInput()->with('error', 'Falha ao editar o livro, por favor consulte o web master.');
+            return back()->withInput()->with('alert_error', $e->getMessage());
         }
     }
 
@@ -145,8 +159,8 @@ class LivroController extends Controller
             'Educacao',
             'Tecnologia',
         ];
-        /** Retorna a página anterior caso for enviada uma categoria não existente no sistema */
-        if (!in_array(ucfirst($categoria), $categorias)) return back()->with('alert_error', "Categoria $categoria não disponivel");
+        /** Retorna a página anterior caso for enviada uma categoria não exphp artisan serveistente no sistema */
+        if (!in_array(ucfirst($categoria), $categorias)) return view('errors.404');
 
         try {
 
@@ -161,26 +175,6 @@ class LivroController extends Controller
         } catch (Exception $err) {
             return back()->with('alert_error', "Erro ao carregar a categoria, por favor, consulte o web master.");
         }
-    }
-
-    // Validar o ficheiro e retorna nome unico a ser salvo na DB
-    private function validarFicheiros(LivroRequest $request, string $arquivo): string | bool
-    {
-        if ($request->hasFile($arquivo) && $request->file($arquivo)->isValid()) {
-            $extension = $request->file($arquivo)->extension();
-            $nomeArquivo = md5($request->file($arquivo)->getClientOriginalName() . strtotime('now')) . "." . $extension;
-
-            if ($arquivo == 'imagem') {
-                $request->file($arquivo)->move(public_path('/uploads'), $nomeArquivo);
-                return $nomeArquivo;
-
-            } else {
-                $request->file($arquivo)->move(public_path('/uploads/livros'), $nomeArquivo);
-                return $nomeArquivo;
-            }
-        }
-
-        return false;
     }
 
 }

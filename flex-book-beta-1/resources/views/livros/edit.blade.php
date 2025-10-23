@@ -46,7 +46,7 @@
         </div>
         <div class="form-control">
             <label for="imagem">Capa do livro</label>
-            <input type="file" name="imagem" id="imagem" value="{{ old('imagem', $livro->imagem) }}">
+            <input type="file" name="imagem" id="imagem" value="{{ old('livro', $livro->imagem) }}">
         </div>
         <div class="form-control">
             <button type="submit">Atualizar</button>

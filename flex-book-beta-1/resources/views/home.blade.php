@@ -19,17 +19,17 @@
         <h2>Categorias em destaque</h2>
         <div id="categoria-container">          
           <div class="circulo-imagem">
-              <a class="card-categoria" href="/livros-show-category/desenvolvimento pessoal">
+              <a class="card-categoria" href="/livros-show-category/autoajuda">
                 <img src="img/1 1(2).png" alt="">
               </a>       
-              <span>Desenvolvimento pessoal</span>
+              <span>Autoajuda</span>
           </div>
           
           <div class="circulo-imagem">
               <a class="card-categoria" href="/livros-show-category/biografia">
                 <img src="img/1 1(3).png" alt="">
               </a>
-              <span>biografia</span>
+              <span>Biografia</span>
            
           </div>
           

@@ -8,22 +8,7 @@
   <link rel="shortcut icon" href="/img/LOGO.png" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11">
-/*     window.confirmDelete = function (id) {
-      Swal.fire({
-      title: "Tem certeza que realmente pretende excluir o registro?",
-      text: "Essa ação não pode ser desfeita!",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#d333",
-      cancelButtonColor: "#3085d6",
-      confirmButtonText: "Sim!",
-      cancelButtonText: "Cancelar"
-      }).then((result) => {
-          if (result.isConfirmed) {
-              document.getElementById('delete-form-' + id).submit()
-          }
-      });   
-  }  */ 
+
 
   </script>
 <body>
@@ -52,8 +37,8 @@
       </div>
       
       <div id="pesquisa">
-        <form action="" method="get">
-            <input type="text" placeholder="Pesquise por titulo ou autor"  id="search" required>
+        <form  method="get">
+            <input type="text" name="titulo" placeholder="Pesquise por titulo ou autor"  id="search" required>
         </form>
       </div>
 

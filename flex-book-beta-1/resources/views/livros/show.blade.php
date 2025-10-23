@@ -10,14 +10,16 @@
 
         <div id="show-info">
             <h2>{{ $livro->titulo }}</h2>
+            
             <p>Publicado por: <strong>Josimar Martins</strong></p>
+
             <span id="data-publicacao"><strong>Data de publicação: {{ $livro->data_lancamento?->format("d/m/Y") }}</strong></span>
+
             <div id="downlod-read">
-                <a href="{{ route('livros.contarDonwload', ['id' => $livro->id]) }}" class="baixar" download="{{ $livro->titulo }}.pdf">Baixar</a>
+                <a href="/uploads/livros/{{ $livro->livro }}" class="baixar" download="{{ $livro->titulo }}.pdf">Baixar</a>
                 <a href="/uploads/livros/{{ $livro->livro }}" class="ler">Ler</a>
             </div>
         </div>
-
     </div>
     
     <hr>

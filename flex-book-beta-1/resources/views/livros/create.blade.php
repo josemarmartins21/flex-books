@@ -44,11 +44,14 @@
             <input type="date"  name="data_lancamento" id="data_lancamento" value="{{ old('data_lancamento') }}">
         </div>
         <div class="form-control">
-            <label for="imagem">Capa do livro</label>
+            <label for="imagem">Capa do livro (opcional)</label>
             <input type="file" name="imagem" id="imagem" value="{{ old('imagem') }}">
         </div>
+        <div style="text-align: center">
+            A publicação deste livro foi autorizada pelo autor? <input type="checkbox" name="autorizado">
+        </div>
         <div class="form-control">
-            <button type="submit">Cadastrar</button>
+            <button type="submit" id="upload-form" onclick="confirmAuth()">Cadastrar</button>
         </div>
     </form>
  </div>
