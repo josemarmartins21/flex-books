@@ -8,10 +8,14 @@ use Exception;
 use Illuminate\Http\Request;
 
 class VisitanteController extends Controller
-{   // Salvar o email no banco
-    public function store(VisitanteRequest $request)
+{
+    /**
+     * Handle the incoming request.
+     */
+    public function __invoke(VisitanteRequest $request)
     {
-        try {
+        // Salvar o email no banco
+         try {
 
             $request->validated();
 

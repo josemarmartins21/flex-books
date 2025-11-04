@@ -105,7 +105,7 @@
         <h3> Receba as últimas ofertas e <br> Atualizações por e-mail</h3>
 
         <div id="inscrever-se">
-          <form action="{{ route('visitante.store') }}" method="POST" id="newlester">
+          <form action="{{ route('visitantes.store') }}" method="POST" id="newlester">
             @csrf
 
             <input type="text" name="email" id="email" placeholder="Digite o email" >

@@ -38,7 +38,7 @@
                     </tr>
                     @empty
                         <div class="void">
-                            Nenhum livro encontrado
+                            <h3 style="padding-left: 10px">Ainda nenhum livro foi publicado!</h3>
                         </div>
                     @endforelse
                 </tbody>
