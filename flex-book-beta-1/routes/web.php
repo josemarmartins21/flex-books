@@ -18,3 +18,9 @@ Route::get('/categorias', [LivroController::class, 'categorias'])->name('livros.
 Route::get('/livros-show-category/{categoria}', [LivroController::class, 'showCategory'])->name('livros.show_categoria');
 Route::resource('livros', LivroController::class);
 Route::post('/visitantes',VisitanteController::class)->name('visitantes.store');
+
+Route::middleware([
+    'auth:sanctum',
+    config('jetstream.auth_session'),
+    'verified',
+]);

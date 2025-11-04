@@ -44,7 +44,11 @@
 
       <div id="uteis">
         <a href="{{ route('livros.create') }}"><i class="fa-solid fa-upload"></i> Upload</a>
-        <a href="#"><i class="fa-solid fa-user"></i>  Login</a>
+        @guest
+        <a href="/login"><i class="fa-solid fa-user"></i>Login</a>
+            
+        @endguest
+        <a href="/login"><i class="fa-solid fa-user"></i>Sair</a>
         {{-- <a href="#"> <img src="./img/User.png" alt="">Login/registro</a>
         <a href="#"> <img src="./img/carrinho.png" alt="">carrinho</a> --}}
       </div>
