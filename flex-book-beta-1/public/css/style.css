@@ -150,9 +150,10 @@ a.categoria-link {
 #uteis {
     flex-grow: 1;
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
     align-items: center;
     height: 33.328px;
+    gap: 10px;
 
 
 }
@@ -162,6 +163,15 @@ a.categoria-link {
     color: black;
 }
 
+.btn-sair {
+    background-color: #fff;
+    border: none;
+    font-size: 1em;
+}
+
+.btn-sair:hover {
+    cursor: pointer;
+}
 /* Hero */
 section#hero {
     background-image:url(/img/hero.jpg);

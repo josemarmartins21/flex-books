@@ -29,6 +29,7 @@ class LivroController extends Controller
         )->orderByDesc('id')->paginate(5)->withQueryString();
 
        
+        
 
         return view('livros.index', ['livros' => $livros]);
     }
@@ -175,6 +176,11 @@ class LivroController extends Controller
         } catch (Exception $err) {
             return back()->with('alert_error', "Erro ao carregar a categoria, por favor, consulte o web master.");
         }
+    }
+
+    public function dashboard()
+    {
+        return view('livros.index');
     }
 
 }

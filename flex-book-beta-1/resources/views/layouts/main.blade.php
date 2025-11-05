@@ -45,17 +45,20 @@
       <div id="uteis">
         <a href="{{ route('livros.create') }}"><i class="fa-solid fa-upload"></i> Upload</a>
         @guest
-        <a href="/login"><i class="fa-solid fa-user"></i>Login</a>
-            
+          <a href="/login"><i class="fa-solid fa-user"></i>Login</a> | <a href="/register">Criar conta</a>
         @endguest
-        <a href="/login"><i class="fa-solid fa-user"></i>Sair</a>
-        {{-- <a href="#"> <img src="./img/User.png" alt="">Login/registro</a>
-        <a href="#"> <img src="./img/carrinho.png" alt="">carrinho</a> --}}
+            
+        @auth
+        <form action="/logout" method="post">
+            @csrf
+            <button type="submit" class="btn-sair"><i class="fa-solid fa-right-from-bracket"></i>Sair</button>
+        </form>
+        @endauth
       </div>
     </menu>
     </header> <!-- Fim do header -->
     <main>
-        @yield('conteudo') {{-- Conteúdo principal das paginas do site --}}
+        @yield('conteudo')
     </main> {{-- Fim do conteudo principal --}}
     
     <div id="servicos"></div>
