@@ -208,7 +208,7 @@ class LivroController extends Controller
     {
         $user = FacadesAuth::user();
         
-        if ($livro->user === $user->id) {
+        if ($livro->user_id === $user->id) {
             return true;
         }   
         return false; 
