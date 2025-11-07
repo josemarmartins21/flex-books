@@ -4,7 +4,7 @@
 @section('conteudo')
     <section id="categoria">
         <x-alert />
-        <h2>{{ ucwords($categoria) }}</h2>
+        <h2><x-voltar /> {{ ucwords($categoria) }}</h2>
 
         <div class="categoria-container">
             @forelse ($livros as $livro)

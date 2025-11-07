@@ -30,7 +30,7 @@
             </select>
         </div>
         <div class="form-control">
-            <label for="descricao">Descrição</label>
+            <label for="descricao">Sinopse</label>
             <textarea name="descricao" id="descricao" cols="40" rows="10" >
                 {{ old('descricao') }}
             </textarea>

@@ -29,3 +29,4 @@ Route::middleware([
     config('jetstream.auth_session'),
     'verified',
 ]);
+

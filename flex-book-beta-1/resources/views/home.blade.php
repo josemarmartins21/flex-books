@@ -74,7 +74,7 @@
     <h2>Recem publicado</h2>
     <div id="recem-chegados-container">
       @forelse ($livros_recente as $novo_livro)
-      <a href="{{ route('livros.show', ['livro' => $novo_livro->id]) }}" class="recem-chegados-card">
+      <a href="{{ route('livros.show', ['livro' => $novo_livro->id]) }}" class="recem-chegados-card ">
           <div class="img-recem-chegado">
             <img src="/uploads/{{ $novo_livro->imagem }}" alt="{{ $novo_livro->titulo }}">
           </div>

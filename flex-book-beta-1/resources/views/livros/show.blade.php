@@ -3,6 +3,9 @@
 
 @section('conteudo')
 <section id="show">
+    <div id="voltar-container">
+        <x-voltar />
+    </div>
     <div id="show-container">
         <div id="show-img">
             <img src="/uploads/{{ $livro->imagem }}" alt="{{ $livro->titulo }}">
@@ -11,7 +14,7 @@
         <div id="show-info">
             <h2>{{ $livro->titulo }}</h2>
             
-            <p>Publicado por: <strong>Josimar Martins</strong></p>
+            <p>Publicado por: <strong>{{ $bookOwner['name'] }}</strong></p>
 
             <span id="data-publicacao"><strong>Data de publicação: {{ $livro->data_lancamento?->format("d/m/Y") }}</strong></span>
 

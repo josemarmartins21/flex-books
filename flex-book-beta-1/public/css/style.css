@@ -46,6 +46,14 @@ h2 {
     font-size: 1.8em;
 }
 
+#voltar {
+    color: black;
+    font-size: 24px;
+}
+#voltar-container {
+    padding: 10px 0 40px 0;
+    margin-bottom: 20px;
+}
 /* Publicidade */
 .publicidade {
     background-color: black;
@@ -346,6 +354,7 @@ div#hot-conteudo a {
     max-height: 360px;
     text-decoration: none;
     color: black;
+    transition: background-color 1s;
 
     img {
         width: 100%;
@@ -354,6 +363,12 @@ div#hot-conteudo a {
     }
 
 }
+
+.recem-chegados-card:hover {
+    background-color: rgba(0, 0, 0, 0.158)
+}
+
+
 
 .img-recem-chegado img {
     width: 100%;
@@ -542,7 +557,8 @@ section#categoria {
             
             
             div.img-categoria {
-                    aspect-ratio: 2/3;
+                    width: 100%;
+                    aspect-ratio: 4/5;
                     object-fit: cover;
                     
                     img {
@@ -951,7 +967,7 @@ table tr {
     
 }
 
-table tr:hover {
+table tbody tr:hover {
     background-color: rgba(0, 0, 0, 0.082);
 
 }

@@ -1,0 +1,1 @@
+<a href="{{ route('home') }}" id="voltar"><i class="fa-solid fa-arrow-left"></i></a>

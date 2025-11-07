@@ -11,22 +11,32 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use App\helpers\Validar;
+use App\Models\User;
+use Illuminate\Container\Attributes\Auth;
+use Illuminate\Support\Facades\Auth as FacadesAuth;
 
 class LivroController extends Controller
 {
+    private readonly Livro $livro; 
+    private readonly LivroRequest $request;
+    public function __construct()
+    {
+        $this->livro = new Livro();
+        $this->request = new LivroRequest;
+    }
 
     /**
      * Display a listing of the resource.       
      */
     public function index(Request $request)
     {
-        $livros = Livro::orderByDesc('id')->paginate(5);
+        $livros = Livro::orderByDesc('id')->where('user_id', $request->user()->id)->paginate(5);
         
         $livros = Livro::when(
             $request->filled('titulo'),
             fn($query) => 
             $query->whereLike('titulo', "%" . $request->titulo . "%")
-        )->orderByDesc('id')->paginate(5)->withQueryString();
+        )->orderByDesc('id')->where('user_id', $request->user()->id)->paginate(5)->withQueryString();
 
        
         
@@ -54,7 +64,7 @@ class LivroController extends Controller
             
             $nomeImagem = Validar::validarArquivos(new ValidarImagem, $request);
             $nomeLivro = Validar::validarArquivos(new ValidarPDF, $request);
-
+            
             $livro = Livro::create([
                 'titulo' => ucwords($dados['titulo']),
                 'categoria' => ucfirst($dados['categoria']),
@@ -63,8 +73,9 @@ class LivroController extends Controller
                 'autor' => ucwords($dados['autor']),
                 'data_lancamento' => $dados['data_lancamento'],
                 'livro' => $nomeLivro,
+                'user_id' => $request->user()->id,
             ]);
-        
+
         // Redireciona para pagina principal se tudo for bem sucedido
         return redirect()->route('livros.show', ['livro' => $livro->id]);
     } catch (Exception $err) {
@@ -82,8 +93,9 @@ class LivroController extends Controller
     {
         try {
             $livro = Livro::findOrFail($livro->id);
+            $bookOwner = $livro->user;
             
-            return view('livros.show', ['livro' => $livro]);
+            return view('livros.show', ['livro' => $livro, 'bookOwner' => $bookOwner->toArray()]);
 
         } catch (Exception $err) {
             return back()->with('alert_error', "Erro a carregar o livro, por favor, Consulte o web master.");
@@ -95,6 +107,8 @@ class LivroController extends Controller
      */
     public function edit(Livro $livro)
     {
+        if (!$this->eDono($livro)) return redirect()->route('home');
+
         // Retorna a view de edição com os dados actual da Model
         return view('livros.edit', ['livro' => $livro]);
     }
@@ -182,5 +196,23 @@ class LivroController extends Controller
     {
         return view('livros.index');
     }
+    /**
+     * Verifica se o usuário é dono de um determinado livro.
+     * Esta função é util para casos em que um usuário tenta acessa
+     * um livro que não foi ele que publicou.
+     * @return [type]
+     * @author <josemar21@outlook.pt>
+     * @var Livro
+     */
+    public function eDono(Livro $livro)
+    {
+        $user = FacadesAuth::user();
+        
+        if ($livro->user === $user->id) {
+            return true;
+        }   
+        return false; 
+    }
+
 
 }

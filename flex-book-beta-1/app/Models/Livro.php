@@ -16,6 +16,7 @@ class Livro extends Model
         'autor',
         'descricao',
         'livro',
+        'user_id',
     ];
 
     protected $casts = [
@@ -27,5 +28,9 @@ class Livro extends Model
     // Buscar o livro que está em destaque
     public static function buscarDestacado() {
         return DB::select('SELECT titulo, autor FROM livros WHERE titulo = ? LIMIT 1', ['a vida é extremamente dura ']);
+    }
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }
