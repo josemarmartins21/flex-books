@@ -182,7 +182,8 @@ a.categoria-link {
 }
 /* Hero */
 section#hero {
-    background-image:url(/img/hero.jpg);
+    background-color: var(--Cor-de-destaque);
+    background-image: url(/img/hero.jpg);
     background-repeat: no-repeat;
     background-size: cover;
     height: 83vh;
@@ -207,7 +208,10 @@ div#imagem-hero {
     justify-content: flex-end;
     align-self: flex-end;
 }
-
+#fundo-preto {
+    height: 100%;
+    background-color: black;
+}
 section#hero #livro {
     width: 240px;
     
@@ -279,6 +283,50 @@ section#categorias h2 {
 
 }
 
+
+/** Secção categoria **/
+#categorias-show-container {
+    min-height: 100vh;
+    #banner-categoria {
+        height: 50vh;
+        background: var(--Cor-de-destaque) url("/img/banner.jpg") no-repeat;
+        background-size: cover; 
+        margin-bottom: 60px;
+    }
+    #categoria-content {
+        width: 92%;
+        margin: auto;
+        h2, h3 {
+            margin-bottom: 15px;
+        }
+        h3 {
+            font-size: 26px;
+        }
+        #categorias-card {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+            .categoria {
+                flex: 0 1 253px; /* w: 253px h: 142px*/
+                height: 142px;
+                background-color: #ccc;
+                border-radius: 8px;
+                color: #fff;
+                font-weight: 700;
+                text-decoration: none;
+                display: flex;
+                align-items: center;
+                h3 {
+                    padding-left: 15px;
+                    font-size: 28px;
+                }
+            }
+
+        }
+    }
+}
+
 /* Hot */
 
 section#hot {
@@ -304,6 +352,9 @@ div#hot-conteudo {
 div#hot-img {
     flex: 0 1 550px;
     text-align: right;
+    img {
+        width: 300px;
+    }
 }
 
 div#hot-conteudo h2 {

@@ -11,6 +11,7 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redirect;
 use App\helpers\Validar;
+use App\Models\Categoria;
 use App\Models\User;
 use Illuminate\Container\Attributes\Auth;
 use Illuminate\Support\Facades\Auth as FacadesAuth;
@@ -64,7 +65,10 @@ class LivroController extends Controller
             
             $nomeImagem = Validar::validarArquivos(new ValidarImagem, $request);
             $nomeLivro = Validar::validarArquivos(new ValidarPDF, $request);
-            
+           
+            $categoria = Categoria::select('id')->where('nome', $dados['categoria'])->get();
+    
+
             $livro = Livro::create([
                 'titulo' => ucwords($dados['titulo']),
                 'categoria' => ucfirst($dados['categoria']),
@@ -74,7 +78,8 @@ class LivroController extends Controller
                 'data_lancamento' => $dados['data_lancamento'],
                 'livro' => $nomeLivro,
                 'user_id' => $request->user()->id,
-            ]);
+                'categoria_id' => $categoria[0]->id,
+            ]); 
 
         // Redireciona para pagina principal se tudo for bem sucedido
         return redirect()->route('livros.show', ['livro' => $livro->id]);
@@ -94,8 +99,8 @@ class LivroController extends Controller
         try {
             $livro = Livro::findOrFail($livro->id);
             $bookOwner = $livro->user;
-            
-            return view('livros.show', ['livro' => $livro, 'bookOwner' => $bookOwner->toArray()]);
+
+            return view('livros.show', ['livro' => $livro, 'bookOwner' => $bookOwner->toArray(),]);
 
         } catch (Exception $err) {
             return back()->with('alert_error', "Erro a carregar o livro, por favor, Consulte o web master.");
@@ -156,42 +161,6 @@ class LivroController extends Controller
         }
     }
 
-    public function categorias()
-    {
-        return view('livros.categorias');
-    }
-
-    // Mostrar categoria
-    public function showCategory(string $categoria)
-    {
-        /** Todoas a nossas categorias */
-        $categorias = [
-            'Romance',
-            'Fantasia',
-            'Ficção científica',
-            'Autoajuda',
-            'Biografia',
-            'Educacao',
-            'Tecnologia',
-        ];
-        /** Retorna a página anterior caso for enviada uma categoria não exphp artisan serveistente no sistema */
-        if (!in_array(ucfirst($categoria), $categorias)) return view('errors.404');
-
-        try {
-
-            $livros = Livro::select('id','titulo', 'imagem')->where('categoria', 'like', '%' . $categoria . '%')->orderByDesc('id')->paginate(8);
-
-           $dados = [
-            'livros' => $livros, 
-            'categoria' => $categoria,
-           ];
-           
-            return view('livros.show_category', $dados);
-        } catch (Exception $err) {
-            return back()->with('alert_error', "Erro ao carregar a categoria, por favor, consulte o web master.");
-        }
-    }
-
     public function dashboard()
     {
         return view('livros.index');
@@ -204,7 +173,7 @@ class LivroController extends Controller
      * @author <josemar21@outlook.pt>
      * @var Livro
      */
-    public function eDono(Livro $livro)
+    private function eDono(Livro $livro)
     {
         $user = FacadesAuth::user();
         

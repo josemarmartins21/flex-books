@@ -8,8 +8,7 @@ class ValidarImagem implements ValidarArquivosInteface {
     /** Recebe a classe, o request e o nome do arquivo e formata o nome a ser salvo na DB. Retorna false se o ficheiro não for válido. */
     public static function validarArquivo(LivroRequest $request): string | bool {
         
-        if ($request->file('imagem') === null) return false;
-        if (!$request->hasFile('imagem') && !$request->file('imagem')->isValid()) return false;
+        if (!$request->hasFile('imagem') || !$request->file('imagem')->isValid()) return false;
         
         $requestFile = $request->imagem;
         $extension = $requestFile->extension();

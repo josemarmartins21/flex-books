@@ -66,7 +66,7 @@
         </div>
 
         <div id="hot-img">
-          <img src="/img/1 1(2).png" alt="livro em alta">
+          <img src="/img/ADVERT-MEDIA.png" alt="livro em alta">
         </div>
       </section> <!-- Fim da secção do que está em alta -->
 

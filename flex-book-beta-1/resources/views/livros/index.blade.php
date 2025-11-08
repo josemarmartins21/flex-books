@@ -21,7 +21,7 @@
                 <tbody>
                     @forelse ($livros as $livro)
                     <tr>
-                        <td style="font-weight: bold"> {{ $livro->id }} </td>
+                        <td style="font-weight: bold"> {{ $loop->index + 1 }} </td>
                         <td>{{ $livro->titulo }}</td>
                         <td>{{ $livro->categoria }}</td>
                         <td>{{ $livro->autor }}</td>
@@ -32,7 +32,7 @@
                             <form action="{{ route('livros.destroy', ['livro' => $livro->id]) }}" method="post" id="delete-form-{{ $livro->id }}">
                                 @csrf
                                 @method("DELETE")
-                                <i class="fa-solid fa-trash-can"  onclick="confirmDelete({{ $livro->id }})"></i>
+                                <i class="fa-solid fa-trash-can"  onclick="confirmDelete({{ $livro->id }}, {{ $livro->titulo }})"></i>
                             </form>
                         </td>
                     </tr>

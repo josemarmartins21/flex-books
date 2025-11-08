@@ -1,6 +1,6 @@
-window.confirmDelete = function (id) {
+window.confirmDelete = function (id, titulo_livro) {
     Swal.fire({
-    title: "Tem certeza que realmente pretende excluir o livro?",
+    title: 'Tem certeza que realmente pretende excluir o ' + titulo_livro + '?',
     text: "Essa ação não pode ser desfeita!",
     icon: "warning",
     showCancelButton: true,

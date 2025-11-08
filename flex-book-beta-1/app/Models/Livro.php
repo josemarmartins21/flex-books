@@ -17,6 +17,7 @@ class Livro extends Model
         'descricao',
         'livro',
         'user_id',
+        'categoria_id',
     ];
 
     protected $casts = [
@@ -32,5 +33,9 @@ class Livro extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+    public function livroCategoria()
+    {
+        return $this->belongsTo(Categoria::class, 'categoria_id');
     }
 }

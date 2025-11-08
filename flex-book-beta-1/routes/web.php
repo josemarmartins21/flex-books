@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CategoriaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LivroController;
@@ -14,8 +15,8 @@ Route::get('/sobre', function() {
     return view('sobre');
 })->name('sobre');
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/categorias', [LivroController::class, 'categorias'])->name('livros.categorias');
-Route::get('/livros-show-category/{categoria}', [LivroController::class, 'showCategory'])->name('livros.show_categoria');
+Route::get('/categorias', [CategoriaController::class, 'categorias'])->name('livros.categorias');
+Route::get('/livros-show-category/{categoria}', [CategoriaController::class, 'showCategory'])->name('livros.show_categoria');
 Route::get('/dashboard', [LivroController::class, 'index'])->name('livros.index')->middleware('auth');
 Route::resource('livros', LivroController::class);
 Route::group(['middleware' => ['auth']], function() {
