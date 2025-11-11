@@ -317,6 +317,9 @@ section#categorias h2 {
                 text-decoration: none;
                 display: flex;
                 align-items: center;
+                background-size: cover;
+                background-repeat: no-repeat;
+                background-position: center center;
                 h3 {
                     padding-left: 15px;
                     font-size: 28px;
@@ -597,8 +600,7 @@ section#categoria {
         flex-wrap: wrap;
         align-items: flex-start;
         gap: 30px;
-        
-
+      
         a.categoria-livro {
             flex-basis: 200px;
             min-height: 350px;
@@ -641,7 +643,10 @@ section#categoria {
         }
     }
 }
-
+#categoria-container  h3 {
+    text-align: center;
+    flex-grow: 1;
+}
 /**************************** SHOW ************************/
 section#show {
     max-width: 80%;

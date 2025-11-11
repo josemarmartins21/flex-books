@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->string('titulo');
-            $table->string('categoria');
             $table->date('data_lancamento');
             $table->string('imagem')->default('capa.jpg')->nullable();
             /* $table->foreignId('user_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate(); */

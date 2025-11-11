@@ -1,5 +1,5 @@
 @extends('layouts.main')
-@section('title', 'Publicar um livro')
+@section('title', 'Dashboard')
 
 @section('conteudo')
 <section id="dashboard">
@@ -38,7 +38,7 @@
                     </tr>
                     @empty
                         <div class="void">
-                            <h3 style="padding-left: 10px">Ainda nenhum livro foi publicado!</h3>
+                            <h3 style="padding-left: 10px">Ainda sem livros publicado!</h3>
                         </div>
                     @endforelse
                 </tbody>

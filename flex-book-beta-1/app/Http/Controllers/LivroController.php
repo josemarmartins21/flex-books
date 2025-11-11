@@ -173,7 +173,7 @@ class LivroController extends Controller
      * @author <josemar21@outlook.pt>
      * @var Livro
      */
-    private function eDono(Livro $livro)
+    private function eDono(Livro $livro) : bool
     {
         $user = FacadesAuth::user();
         

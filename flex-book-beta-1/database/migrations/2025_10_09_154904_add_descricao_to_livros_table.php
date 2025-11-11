@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('livros', function (Blueprint $table) {
-            $table->text('descricao')->after('categoria');
+            $table->text('descricao');
         });
     }
 

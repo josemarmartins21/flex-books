@@ -33,7 +33,7 @@
         <a href="{{ route('home') }}">
           <img src="/img/LOGO.png" alt="logotipo do site">
         </a>
-        <span><i class="fa-solid fa-border-all"></i> <a href="{{ route('livros.categorias') }}" class="categoria-link">Categorias</a></span>
+        <span><i class="fa-solid fa-border-all"></i> <a href="{{ route('categorias.categorias') }}" class="categoria-link">Categorias</a></span>
       </div>
       
       <div id="pesquisa">

@@ -17,43 +17,18 @@
 
       <section id="categorias">
         <h2>Categorias em destaque</h2>
-        <div id="categoria-container">          
+        <div id="categoria-container">   
+          @forelse ($categorias as $categoria)
           <div class="circulo-imagem">
-              <a class="card-categoria" href="/livros-show-category/autoajuda">
-                <img src="img/1 1(2).png" alt="">
+              <a class="card-categoria" href="{{ route('categorias.show_categoria', ['categoria' => $categoria->id]) }}">
+               {{--  <img src="/img/fundos/{{ $categoria->imagem }}.jpg" alt="{{ $categoria->nome }}"> --}}
               </a>       
-              <span>Autoajuda</span>
+              <span>{{ $categoria->nome }}</span>
           </div>
-          
-          <div class="circulo-imagem">
-              <a class="card-categoria" href="/livros-show-category/biografia">
-                <img src="img/1 1(3).png" alt="">
-              </a>
-              <span>Biografia</span>
-           
-          </div>
-          
-          <div class="circulo-imagem">
-              <a class="card-categoria" href="/livros-show-category/tecnologia">
-                <img src="img/1 1(4).png" alt="">
-              </a>
-              <span>Tecnologia</span>
-          </div>
-          
-          <div class="circulo-imagem">
-              <a class="card-categoria" href="/livros-show-category/romance">
-                <img src="img/1 1.png" alt="">
-              </a>
-              <span>Romance</span>
-          </div>
-          
-          <div class="circulo-imagem">
-            <a class="card-categoria" href="/livros-show-category/educacao">
-                <img src="img/1.png" alt="">
-            </a>
-            <span>Educacao</span>
-          </div> 
-        </div>
+              
+          @empty
+              <h3>Nenhma categoria em destaque</h3>
+          @endforelse       
       </section> <!-- Fim da cateogria -->
       
       <section id="hot">

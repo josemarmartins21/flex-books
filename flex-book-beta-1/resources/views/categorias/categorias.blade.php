@@ -10,20 +10,18 @@
 
         <div id="categorias-card">
             @forelse ($categorias as $categoria)
-                <a href="{{ route('livros.show_categoria', ['categoria' => $categoria]) }}" class="categoria">
-                    <h3>{{ $categoria }}</h3>
+                <a href="{{ route('categorias.show_categoria', ['categoria' => $categoria->id]) }}" class="categoria" style="background-image: url('/img/fundos/{{ $categoria->imagem }}.jpg')">
+                    <h3>{{ ucwords($categoria->nome) }}</h3>
                 </a>
                 
             @empty
                 <h2>Nenhum categoria encontrada</h2>
             @endforelse
-          
         </div>
 
         <div id="generos-destacados-container">
             <h2>Coleções em destaque</h2>
         </div>
     </div>
-
 </section> 
 @endsection

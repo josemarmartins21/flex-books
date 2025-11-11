@@ -4,7 +4,7 @@
 @section('conteudo')
 <section id="create">
  <div class="form-container">
-    <h2>Publique um Livro</h2>
+    <h2>{{ strToUpper("Publique um livro")}}</h2>
     <form action="{{ route('livros.store') }}" method="post" enctype="multipart/form-data">
         @csrf
          <x-alert />
@@ -51,7 +51,7 @@
             A publicação deste livro foi autorizada pelo autor? <input type="checkbox" name="autorizado">
         </div>
         <div class="form-control">
-            <button type="submit" id="upload-form" onclick="confirmAuth()">Cadastrar</button>
+            <button type="submit" id="upload-form" onclick="confirmAuth()">Publicar</button>
         </div>
     </form>
  </div>

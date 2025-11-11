@@ -15,10 +15,12 @@ Route::get('/sobre', function() {
     return view('sobre');
 })->name('sobre');
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/categorias', [CategoriaController::class, 'categorias'])->name('livros.categorias');
-Route::get('/livros-show-category/{categoria}', [CategoriaController::class, 'showCategory'])->name('livros.show_categoria');
+Route::get('/categorias', [CategoriaController::class, 'categorias'])->name('categorias.categorias');
+Route::get('/livros-show-category/{categoria}', [CategoriaController::class, 'showCategory'])->name('categorias.show_categoria');
 Route::get('/dashboard', [LivroController::class, 'index'])->name('livros.index')->middleware('auth');
 Route::resource('livros', LivroController::class);
+
+
 Route::group(['middleware' => ['auth']], function() {
     Route::get('/livros/create', [LivroController::class, 'create'])->name('livros.create');
     
