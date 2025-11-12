@@ -69,4 +69,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(Livro::class);
     }
+    public function livrosViews()
+    {
+        return $this->belongsToMany(Livro::class);
+    }
 }

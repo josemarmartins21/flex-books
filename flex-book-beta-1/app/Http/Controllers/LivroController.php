@@ -13,8 +13,11 @@ use Illuminate\Support\Facades\Redirect;
 use App\helpers\Validar;
 use App\Models\Categoria;
 use App\Models\User;
+use App\Models\Visualizacao;
 use Illuminate\Container\Attributes\Auth;
 use Illuminate\Support\Facades\Auth as FacadesAuth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Facade;
 
 class LivroController extends Controller
 {
@@ -58,20 +61,16 @@ class LivroController extends Controller
      */
     public function store(LivroRequest $request)
     {
-        
         try {
            // $request->validated();
             $dados = $request->all();
             
             $nomeImagem = Validar::validarArquivos(new ValidarImagem, $request);
             $nomeLivro = Validar::validarArquivos(new ValidarPDF, $request);
-           
             $categoria = Categoria::select('id')->where('nome', $dados['categoria'])->get();
-    
-
+           
             $livro = Livro::create([
                 'titulo' => ucwords($dados['titulo']),
-                'categoria' => ucfirst($dados['categoria']),
                 'imagem' => $nomeImagem ? $nomeImagem : 'capa.jpg',
                 'descricao' => ucfirst($dados['descricao']),
                 'autor' => ucwords($dados['autor']),
@@ -96,14 +95,32 @@ class LivroController extends Controller
      */
     public function show(Livro $livro)
     {
+        /* Visualizacao::where('user_id', $livro->id)->get(); */
+       
         try {
-            $livro = Livro::findOrFail($livro->id);
+            // verifica se o usuário que está a tentar visualizar um livro é o dono do mesmo livro.
+            if (FacadesAuth::user() !== null) {
+                $jaViu = Visualizacao::viu(FacadesAuth::user()->id, $livro->id);
+                if (!$jaViu) {
+                    if (FacadesAuth::user()->id !== $livro->user_id) {
+                       $livro->users()->attach(FacadesAuth::user());
+                       Visualizacao::incrementar(FacadesAuth::user()->id, $livro->id);
+                      
+                    }
+                }
+    
+                if ($jaViu) {
+                    Visualizacao::incrementar(FacadesAuth::user()->id, $livro->id);
+                }
+            }
+            
+            /* $livro = Livro::findOrFail($livro->id); */
             $bookOwner = $livro->user;
 
             return view('livros.show', ['livro' => $livro, 'bookOwner' => $bookOwner->toArray(),]);
 
         } catch (Exception $err) {
-            return back()->with('alert_error', "Erro a carregar o livro, por favor, Consulte o web master.");
+            return back()->with('alert_error', $err->getMessage());
         }
     }
 

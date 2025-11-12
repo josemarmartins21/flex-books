@@ -38,4 +38,8 @@ class Livro extends Model
     {
         return $this->belongsTo(Categoria::class, 'categoria_id');
     }
+    public function users()
+    {
+        return $this->belongsToMany(User::class);
+    }
 }

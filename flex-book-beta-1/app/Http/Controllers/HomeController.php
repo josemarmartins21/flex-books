@@ -11,6 +11,8 @@ class HomeController extends Controller
 {
     public function index()
     {
+
+      /*   dd(Livro::with('visualicaos')); */
         $livro_destacado = Livro::buscarDestacado();
         // Busca os ultimos 5 livros publicados
         $livros_recente = Livro::select('id', 'autor', 'titulo', 'imagem')->orderByDesc('created_at')->limit(5)->get();
